@@ -13,7 +13,7 @@ func get_amount(supply_type:Supply) -> int:
 	return supplies[supply_type]
 
 func can_afford(supply_type:Supply, amount:int) -> bool:
-	if supplies[supply_type] >= amount:
+	if supplies.has(supply_type) and supplies[supply_type] >= amount:
 		return true
 	else:
 		return false

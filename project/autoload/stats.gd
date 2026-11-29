@@ -15,7 +15,7 @@ var COMBATS:StringName = &"Combats"
 var TURNS:StringName = &"Turns"
 var SPECIAL:StringName = &"Special"
 
-func return_name(sent_enum: Names) -> StringName:
+func display_name(sent_enum: Names) -> StringName:
 	match sent_enum:
 		Names.HEALTH: return HEALTH
 		Names.ATTACK: return ATTACK
@@ -23,7 +23,7 @@ func return_name(sent_enum: Names) -> StringName:
 	push_error("tried to return and failed, was sent: ", sent_enum, " and found nothing in Names")
 	return &""
 
-func return_duration_type(sent_enum: DurationType) -> StringName:
+func display_duration_name(sent_enum: DurationType) -> StringName:
 	match sent_enum:
 		DurationType.PERMANENT: return PERMANENT
 		DurationType.THIS_COMBAT: return THIS_COMBAT

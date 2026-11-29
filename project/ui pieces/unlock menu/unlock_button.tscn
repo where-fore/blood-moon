@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="1_6jaiq"]
 [ext_resource type="Script" uid="uid://ddqjdptdt5ykm" path="res://ui pieces/unlock menu/unlock_button.gd" id="2_7ut3r"]
+[ext_resource type="PackedScene" uid="uid://b7fjh8x3yifx4" path="res://ui pieces/foundational/spacer.tscn" id="3_7ut3r"]
 [ext_resource type="PackedScene" uid="uid://dq8dbyqhsikqt" path="res://ui pieces/foundational/button_basic_icon.tscn" id="3_22pmx"]
 
 [node name="UpgradeButton" unique_id=1542736023 node_paths=PackedStringArray("description_label", "cost_label", "button") instance=ExtResource("1_6jaiq")]
+mouse_filter = 1
 script = ExtResource("2_7ut3r")
 description_label = NodePath("HBoxContainer/Label")
 cost_label = NodePath("HBoxContainer/TextureButton/Label")
@@ -19,7 +21,11 @@ custom_minimum_size = Vector2(110, 24)
 layout_mode = 2
 text = "A nice, flowery description"
 
-[node name="TextureButton" parent="HBoxContainer" index="1" unique_id=115277839 instance=ExtResource("3_22pmx")]
+[node name="Spacer" parent="HBoxContainer" index="1" unique_id=466240430 instance=ExtResource("3_7ut3r")]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureButton" parent="HBoxContainer" index="2" unique_id=115277839 instance=ExtResource("3_22pmx")]
 layout_mode = 2
 stretch_mode = 5
 

@@ -15,6 +15,9 @@ func setup(new_unlock_data:UnlockData) -> void:
 	cost_label.text = str(unlock_data.cost)
 	button.texture_normal = unlock_data.cost_supply.icon
 	
+	tooltip_text = unlock_data.get_tooltip_text()
+	button.tooltip_text = unlock_data.get_tooltip_text()
+	
 	UiEvents.supply_updated.connect(check_if_activateable)
 	
 	fade_out()

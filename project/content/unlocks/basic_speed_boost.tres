@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://de8bdrfpdsd7y"]
+
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://content/supplies/xp.tres" id="1_kmos3"]
+[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://ui pieces/unlock menu/unlock_data.gd" id="2_56s41"]
+
+[resource]
+script = ExtResource("2_56s41")
+description = "Hone your technique."
+cost = 5
+cost_supply = ExtResource("1_kmos3")
+bonus_stat = 2
+bonus_value = 15
+metadata/_custom_type_script = "uid://cgudcjlwli3cs"

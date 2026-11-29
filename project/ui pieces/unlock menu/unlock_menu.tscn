@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c1f2v6b43kw1r" path="res://ui pieces/unlock menu/unlock_button.tscn" id="2_ltxrh"]
 
 [node name="UpgradeMenu" type="VBoxContainer" unique_id=939565118]
-mouse_filter = 2
+mouse_filter = 0
 script = ExtResource("1_pfis7")
 unlock_button_scene = ExtResource("2_ltxrh")
 
