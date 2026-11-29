@@ -61,9 +61,9 @@ func get_tooltip() -> String:
 	
 	var to_add:String
 	if duration_type == Stats.DurationType.TURNS:
-		to_add = "\n" + "Aura, " + "Duration: " + str(current_duration) + " " + Stats.display_duration_name(duration_type)
+		to_add = "\n" + "Aura, " + "Duration: " + str(current_duration) + " " + Stats.display_duration_names[duration_type]
 	else:
-		to_add = "\n" + "Aura, " + "Duration: " + Stats.display_duration_name(duration_type)
+		to_add = "\n" + "Aura, " + "Duration: " + Stats.display_duration_names[duration_type]
 	tooltip_text += to_add
 	
 	for stat_name:StringName in additive_stat_dictionary:

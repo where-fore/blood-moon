@@ -121,12 +121,12 @@ layout_mode = 2
 [node name="Spacer3" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1767361082 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1705712804]
+[node name="Buttons" type="Control" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1705712804]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 19
 
-[node name="PauseButton" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Control" unique_id=1105146277 instance=ExtResource("21_nf78q")]
+[node name="PauseButton" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons" unique_id=1105146277 instance=ExtResource("21_nf78q")]
 layout_mode = 1
 offset_left = -12.0
 offset_top = -12.0
@@ -214,4 +214,4 @@ script = ExtResource("35_q5k8v")
 position = Vector2(154, 45)
 script = ExtResource("30_1j0u7")
 
-[connection signal="pressed" from="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Control/PauseButton" to="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Control/PauseButton" method="on_pressed"]
+[connection signal="pressed" from="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
