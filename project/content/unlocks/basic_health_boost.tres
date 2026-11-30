@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://npx5cjf4d7vm"]
 
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://content/supplies/xp.tres" id="1_6ddq7"]
-[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://ui pieces/unlock menu/unlock_data.gd" id="2_4um0l"]
+[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="2_6ddq7"]
 
 [resource]
-script = ExtResource("2_4um0l")
+script = ExtResource("2_6ddq7")
 description = "Push your endurance."
 cost_supply = ExtResource("1_6ddq7")
 cost_value = 5
+adds_global_stats = true
 bonus_value = 30
+cost_increases = true
 cost_increase_method = 1
 exponent = 1.5
 metadata/_custom_type_script = "uid://cgudcjlwli3cs"

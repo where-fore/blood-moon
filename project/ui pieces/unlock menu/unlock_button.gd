@@ -42,7 +42,5 @@ func update_display() -> void:
 
 func _on_texture_button_pressed() -> void:
 	if Economy.can_afford(unlock_data.cost_supply, unlock_data.cost_value):
-		Economy.remove_supply(unlock_data.cost_supply, unlock_data.cost_value)
-		GlobalEffects.increase_additive_bonus(unlock_data.bonus_stat, unlock_data.bonus_value)
-		unlock_data.increase_cost()
+		unlock_data.activate_unlock()
 		update_display()

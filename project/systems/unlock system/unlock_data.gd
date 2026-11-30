@@ -4,14 +4,34 @@ class_name UnlockData
 @export var description:String
 @export var cost_supply:Supply
 @export var cost_value:int
+
+@export_group("Custom Script?")
+@export var uses_custom_script:bool = false
+@export var custom_script:UnlockScript
+
+@export_group("Adds Global Stats?")
+@export var adds_global_stats:bool = false
 @export var bonus_stat:Stats.Names
 @export var bonus_value:int
 
-@export_category("Cost Increase")
+@export_group("Cost Increase?")
+@export var cost_increases:bool = false
 enum CostIncreaseType {NONE, EXPONENTIAL, LINEAR}
 @export var cost_increase_method:CostIncreaseType
 @export var exponent:float
 @export var linear_step_size:int
+
+func activate_unlock() -> void:
+	Economy.remove_supply(cost_supply, cost_value)
+	
+	if uses_custom_script:
+		custom_script.activate()
+	
+	if adds_global_stats:
+		GlobalEffects.increase_additive_bonus(bonus_stat, bonus_value)
+	
+	if cost_increases:
+		increase_cost()
 
 func increase_cost() -> void:
 	if not check_initialized_values():

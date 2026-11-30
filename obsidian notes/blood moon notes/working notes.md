@@ -27,3 +27,11 @@ having to manually add the percentage sign to certain attributes will be forgott
 
 currently using 1.5 manually set in 3 unlocks, would like Balance_Data equivalent
 - probably in BalanceData have an enum with basic frameworks (exponential gradual 1.5, linear cost=initial_cost, exponential insane 2.5, etc) - and pick from those with resource, or custom
+
+
+unlock data
+- have the button call activate_unlock(), don't do the cost increase stuff on its end
+- have the export have some flags (ideally in editor which open up submenus)
+	- custom script?
+	- stat bonus?
+	- cost increase type?
