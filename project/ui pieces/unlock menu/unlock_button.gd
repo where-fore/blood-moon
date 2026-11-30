@@ -12,10 +12,10 @@ func setup(new_unlock_data:UnlockData) -> void:
 	unlock_data = new_unlock_data
 	
 	description_label.text = unlock_data.description
-	cost_label.text = str(unlock_data.cost)
+	cost_label.text = str(unlock_data.cost_value)
 	button.texture_normal = unlock_data.cost_supply.icon
 	
-	tooltip_text = unlock_data.get_bonus_tooltip_text()
+	tooltip_text = unlock_data.get_unlock_tooltip_text()
 	button.tooltip_text = unlock_data.get_cost_tooltip_text()
 	
 	UiEvents.supply_updated.connect(check_if_activateable)
@@ -24,7 +24,7 @@ func setup(new_unlock_data:UnlockData) -> void:
 
 func check_if_activateable(supply_updated:Supply) -> void:
 	if supply_updated == unlock_data.cost_supply:
-		if Economy.can_afford(supply_updated, unlock_data.cost):
+		if Economy.can_afford(supply_updated, unlock_data.cost_value):
 			if not activateable: fade_in()
 		else:
 			if activateable: fade_out()
@@ -38,6 +38,6 @@ func fade_in() -> void:
 	activateable = true
 
 func _on_texture_button_pressed() -> void:
-	if Economy.can_afford(unlock_data.cost_supply, unlock_data.cost):
-		Economy.remove_supply(unlock_data.cost_supply, unlock_data.cost)
+	if Economy.can_afford(unlock_data.cost_supply, unlock_data.cost_value):
+		Economy.remove_supply(unlock_data.cost_supply, unlock_data.cost_value)
 		GlobalEffects.increase_additive_bonus(unlock_data.bonus_stat, unlock_data.bonus_value)

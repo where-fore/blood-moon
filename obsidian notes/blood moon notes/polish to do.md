@@ -13,6 +13,9 @@
 # code / bugs
 - combatants in content are saved as scenes, they should be resources. a combatantdata resource that the combatant reads some initialization data from, all the current @exports
 
+## enums
+god what the hell is up with them
+is my array indexing method good? it seems fucked, but so does creating dictionaries and matching them or whatever. it all seems bad and wrong? i should clarify exactly what i want (autocomplete name in editor for resources, for example) and search exactly how to do it?
 ## unlock scripting functionality:
 - not sure how this gets defined. currently the unlockdata is a resource with @export functions. it sounds like i want these to be scripts like lieutenant? since unlocks will have to have custom scripts attached. or at least a custom script field, unlock_script - some unlocks will be basic stats, some with custom scripts? and unlock data calls certain functions on the script, if present?
 	- can have unlockscript class which does stuff, and unlockdata has an @export array for that, and then if there's anything in the array it slaps through them?

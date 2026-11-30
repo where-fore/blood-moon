@@ -2,17 +2,8 @@
 - ideally also have the xp submenu button only appear after you've gotten some xp?
 - have the reward cost increase, exponentially perhaps
 	- ideally based on heuristics on the content unlock class itself
-- have the buttons have tooltips
-	- ideally pulled from the content itself
 
 
-
-supply_changed.name returns the enum index, not the stringname
-	probably change the autoload to "supplies", the enum to nameEnum, and the names dictionary to names? there's got to be an idiomatic way, look it up
-		a static dictionary probably provides the autocomplete i want
-		why the hell do enums exist
-	can have a global function that takes enums and a dictionary of int->string and spits out the string for the enum index
-		i guess that's really just `Stats.Names[enum_index]`
 
 
 
@@ -22,7 +13,8 @@ there's a bug in the combat window, you seem to be able to start combat during t
 	- match the visuals with it working at least
 also if you time scale up too fast, the death animation sorta breaks?
 
-
+ 
 `if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"`
-would be nice if that stats themselves have some sort of descriptor or flag? get_stat_display_name?
-- maybe just a global helper function? it at least shouldn't be handled individually by the tooltip maker i don't think
+having to manually add the percentage sign to certain attributes will be forgotten somewhere, i'd like it to be programmatic
+- would be nice if that stats themselves have some sort of descriptor or flag? get_stat_display_name?
+- maybe just a global helper function? not sure the generalized use case, but maybe once i have a second use case i can find the common thread

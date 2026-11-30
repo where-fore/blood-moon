@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("2_56s41")
 description = "Hone your technique."
-cost = 5
 cost_supply = ExtResource("1_kmos3")
+cost_value = 5
 bonus_stat = 2
 bonus_value = 15
 metadata/_custom_type_script = "uid://cgudcjlwli3cs"
