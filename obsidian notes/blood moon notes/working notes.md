@@ -3,6 +3,12 @@
 - have the reward cost increase, exponentially perhaps
 	- ideally based on heuristics on the content unlock class itself
 
+thinking cost increase types
+	exponential
+		exponent
+	no-growth
+	linear
+		value
 
 
 
@@ -18,3 +24,6 @@ also if you time scale up too fast, the death animation sorta breaks?
 having to manually add the percentage sign to certain attributes will be forgotten somewhere, i'd like it to be programmatic
 - would be nice if that stats themselves have some sort of descriptor or flag? get_stat_display_name?
 - maybe just a global helper function? not sure the generalized use case, but maybe once i have a second use case i can find the common thread
+
+currently using 1.5 manually set in 3 unlocks, would like Balance_Data equivalent
+- probably in BalanceData have an enum with basic frameworks (exponential gradual 1.5, linear cost=initial_cost, exponential insane 2.5, etc) - and pick from those with resource, or custom

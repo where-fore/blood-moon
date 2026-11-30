@@ -10,4 +10,6 @@ cost_supply = ExtResource("1_kmos3")
 cost_value = 5
 bonus_stat = 2
 bonus_value = 15
+cost_increase_method = 1
+exponent = 1.5
 metadata/_custom_type_script = "uid://cgudcjlwli3cs"
