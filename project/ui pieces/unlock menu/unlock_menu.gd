@@ -1,12 +1,44 @@
 extends VBoxContainer
+class_name UnlockMenu
 
 @export var unlock_button_scene:PackedScene
 @export var unlocks_to_populate:Array[UnlockData]
+@export var activation_trigger_script:GDScript
+var activation_trigger:UnlockMenuActivationTrigger
 
 func _ready() -> void:
 	Toolbox.clear_placeholder_ui_objects(self)
 	for unlock:UnlockData in unlocks_to_populate:
 		create_new_button(unlock)
+	
+	deactivate_menu()
+	
+	setup_unlock_trigger()
+
+func setup_unlock_trigger() -> void:
+	if not activation_trigger_script:
+		activate_menu()
+		return
+	
+	var instance:Variant = activation_trigger_script.new()
+	if not instance is UnlockMenuActivationTrigger:
+		push_error("activation_trigger_script must extend UnlockMenuActivationTrigger")
+		activate_menu()
+		return
+	
+	activation_trigger = instance
+	add_child(activation_trigger)
+	activation_trigger.activate_menu.connect(activate_menu)
+	activation_trigger.deactivate_menu.connect(deactivate_menu)
+	activation_trigger.setup()
+
+func activate_menu() -> void:
+	#polish: do some sort of animation here, fade in or slide up or whatever
+	visible = true
+
+func deactivate_menu() -> void:
+	#polish: do some sort of animation here, fade in or slide up or whatever
+	visible = false
 
 func create_new_button(unlock_data:UnlockData) -> void:
 	var new_button:UnlockButton = unlock_button_scene.instantiate()
