@@ -24,6 +24,10 @@ func add_supply(supply_changed:Supply, change:int) -> void:
 		push_error("tried to add to supply a non-positive integer: ", change, " ", supply_changed.name)
 		return
 	
+	if supply_changed.name == SupplyNames.Names.XP:
+		@warning_ignore("narrowing_conversion")
+		change *= GlobalEffects.experience_per_kill_multiplier
+	
 	if supply_changed in supplies:
 		supplies[supply_changed] += change
 	else:

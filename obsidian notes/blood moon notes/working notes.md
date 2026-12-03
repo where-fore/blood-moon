@@ -1,4 +1,7 @@
 
+- the unlock menu itself has functionality to exist and not, but it's a child of a submenu button which does not share that functionality
+	- i think i want "unlock menus" to be an inherited scene which is a submenu button generally, but also have the hide/show logic? but then where's the submenu button logic? not sure
+
 - implement the custom unlock script functions
 	- prob copy structure from lieutenant
 		- tldr base class with blank functions and variables, managers learn to interact with those blank functions and variables, individual content inherits that base class and on init fills out the variables and functions as desired. that makes the content, a database manager instantiates it all and holds it in memory, and divulges copies when requested
