@@ -1,14 +1,11 @@
 extends UnlockMenuActivationTrigger
 
-func setup() -> void:
-	pass #usually signals get connected here
+var activated_once:bool = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	@warning_ignore("unsafe_property_access")
-	if event is InputEventKey and event.pressed:
-		@warning_ignore("unsafe_property_access")
-		if event.keycode == KEY_1:
-			activate_menu.emit()
-		@warning_ignore("unsafe_property_access")
-		if event.keycode == KEY_2:
-			deactivate_menu.emit()
+func setup() -> void:
+	UiEvents.supply_updated.connect(check_if_should_activate)
+
+func check_if_should_activate(supply_updated:Supply) -> void:
+	if not activated_once and supply_updated.name == SupplyNames.Names.XP:
+		activated_once = true
+		activate_menu.emit()

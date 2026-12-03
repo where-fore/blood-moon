@@ -139,7 +139,7 @@ script = ExtResource("22_ireyf")
 [node name="Spacer4" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=361296694 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Training" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu") instance=ExtResource("4_xalbe")]
+[node name="Training" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
 offset_left = -28.0
 offset_top = 31.0
@@ -147,6 +147,7 @@ offset_right = -4.0
 offset_bottom = 55.0
 texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
+unlock_menu = NodePath("UIBoxStreamlined/UpgradeMenu")
 
 [node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training" unique_id=1986422534 instance=ExtResource("2_tafwd")]
 layout_mode = 1

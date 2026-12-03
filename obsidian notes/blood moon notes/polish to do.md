@@ -24,6 +24,10 @@ is my array indexing method good? it seems fucked, but so does creating dictiona
 generally my code isn't error-preventing, and it crashes frequently enough in edge cases i don't expect. obviously i'd like to get better at that, but in the meantime i should have a robust auto save system so it's not a problem to the end user
 ## export variable validation
 having to create custom checks for every @export is so bad, i want a simple drag&drop where i get an error for something that has an @export that isn't defined on runtime
+
+## rounding values
+currently doing the int flooring built in, no mention of rounding anywhere. 50% more of 5 is 7, no two ways about it
+would be nice if it was intentional, so i could decide globally how it rounds. maybe some sort of helper function for multiplication by a factor? it takes in an int, a float, multiplies them and rounds them safely and consistently, and returns a value. can just change that function to round up/down/stochastically
 ## global emit vs function
 `BasicEvents.send_basic_message.emit("Time Scale set to: ", GlobalSettings.combat_time_scale)`
 is probably not good formatting. i should have a send_basic_message() function, which calls the signal. having to access the signal properties correctly fails very easily (functions that expect parameters just break), so a function that can ask for arguments in tooltip is better for everyone

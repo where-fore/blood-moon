@@ -6,6 +6,9 @@ class_name UnlockMenu
 @export var activation_trigger_script:GDScript
 var activation_trigger:UnlockMenuActivationTrigger
 
+signal activate_parent
+signal deactivate_parent
+
 func _ready() -> void:
 	Toolbox.clear_placeholder_ui_objects(self)
 	for unlock:UnlockData in unlocks_to_populate:
@@ -34,11 +37,12 @@ func setup_unlock_trigger() -> void:
 
 func activate_menu() -> void:
 	#polish: do some sort of animation here, fade in or slide up or whatever
-	visible = true
+	#well ok probably in the parent class now
+	activate_parent.emit()
 
 func deactivate_menu() -> void:
 	#polish: do some sort of animation here, fade in or slide up or whatever
-	visible = false
+	deactivate_parent.emit()
 
 func create_new_button(unlock_data:UnlockData) -> void:
 	var new_button:UnlockButton = unlock_button_scene.instantiate()
