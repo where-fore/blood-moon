@@ -3,7 +3,15 @@
 	- prob copy structure from lieutenant
 		- tldr base class with blank functions and variables, managers learn to interact with those blank functions and variables, individual content inherits that base class and on init fills out the variables and functions as desired. that makes the content, a database manager instantiates it all and holds it in memory, and divulges copies when requested
 		- would be nice to have the database autocomplete valid id's? i guess just an @export? but it's not a resource
+	- i think that's all unecessary actually, look at unlock menu - just have a unlockBehaviour script that gets instantiated to a node and is @exported onto the resource
 	- try to get one that doubles xp per kill
+
+
+then from there:
+- have a "win game" unlock
+- have a "stronger enemies" unlock (that reward more like magic archery)
+- do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
+
 
 
 

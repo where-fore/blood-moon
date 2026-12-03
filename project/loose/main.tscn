@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dvj4yhla7iisl" path="res://sprites/cross_swords.png" id="3_xalbe"]
 [ext_resource type="PackedScene" uid="uid://brjln1m5s0lm4" path="res://systems/ui interpreter/combatant_ui_small.tscn" id="4_f4q0r"]
 [ext_resource type="PackedScene" uid="uid://biw0gqvgc6d85" path="res://ui pieces/foundational/button_submenu.tscn" id="4_xalbe"]
+[ext_resource type="PackedScene" uid="uid://bhb073mvlb6mj" path="res://ui pieces/foundational/ui_box_elaborate.tscn" id="6_yqr2s"]
+[ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="8_xalbe"]
 [ext_resource type="Script" uid="uid://clexac1mmhg6h" path="res://systems/game logic/combat_manager.gd" id="12_0vix3"]
 [ext_resource type="Resource" uid="uid://de8bdrfpdsd7y" path="res://content/unlocks/basic_speed_boost.tres" id="13_g13l7"]
 [ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://content/unlocks/basic_health_boost.tres" id="14_npwt7"]
@@ -104,7 +106,7 @@ layout_mode = 2
 [node name="Spacer" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=466240430 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Hero" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1169952161 instance=ExtResource("2_tafwd")]
+[node name="Hero" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1230312388 instance=ExtResource("6_yqr2s")]
 layout_mode = 2
 
 [node name="CombatantSmall" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero" unique_id=1546746057 instance=ExtResource("4_f4q0r")]
@@ -113,7 +115,7 @@ layout_mode = 2
 [node name="Spacer2" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=226584502 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Enemy" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1167542757 instance=ExtResource("2_tafwd")]
+[node name="Enemy" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=149422266 instance=ExtResource("8_xalbe")]
 layout_mode = 2
 
 [node name="CombatantSmall" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy" unique_id=1585932579 instance=ExtResource("4_f4q0r")]

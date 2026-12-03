@@ -1,6 +1,6 @@
 - get basic loop in
 	- ~~simple combat: attack, kill, get loot, repeat~~
-	- simple upgrades: buy increased attack (cost scales exponentially), or meta upgrade (win the game)
+	- simple upgrades: ~~buy increased attack (cost scales exponentially)~~, or meta upgrade (win the game)
 	- ~~this is ui based, so:~~
 		- ~~overall map. click on dungeon, it opens a submenu. click on home, it closes that and opens another submenu~~
 		- ~~or a tab based, click tab at bottom to swap panels~~
