@@ -1,8 +1,17 @@
 
 then from there:
 - have a "win game" unlock
+	- have a "you win" screen, starting disabled
+	- have a signal called by an unlock script to play that?
+	- maybe have a pause or stop function on other things (like current combat) and have them cease
 - have a "stronger enemies" unlock (that reward more like magic archery)
+	- create new premade enemy scene
+		- should these be resources?
+	- have combatmanager listen for a new_enemy signal
+	- replace the enemy_base_scene with new_enemy base scene/script
+	- ideally these guys don't have manually set-in-editor rewards, it's a balancedata thing
 - do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
+	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?
 
 
 

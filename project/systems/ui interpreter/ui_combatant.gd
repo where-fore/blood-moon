@@ -44,10 +44,10 @@ func death_animation(_combatant_who_died:Combatant) -> void:
 	
 	await tween.finished
 	await get_tree().create_timer(pause_time).timeout
-	
-	UiEvents.death_animation_finished.emit()
+	UiEvents.death_animation_filled.emit()
 	
 	await hide_death_animation()
+	UiEvents.death_animation_finished.emit()
 
 func hide_death_animation() -> void:
 	var animation_time:float = 1.0

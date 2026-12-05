@@ -2,15 +2,20 @@ extends TextureButton
 
 var tooltip_string:String = "Vanquish your foes"
 
+func _ready() -> void:
+	GameflowEvents.start_new_combat.connect(activate_button)
+	activate_button()
+
 func on_pressed() -> void:
 	BasicEvents.start_combat.emit()
+	deactivate_button()
+
+func deactivate_button() -> void:
+	disabled = true
 	modulate = Color(0.2,0.2,0.2,1)
 	tooltip_text = ""
 
-func _ready() -> void:
-	GameflowEvents.start_new_combat.connect(reset_button)
-	tooltip_text = tooltip_string
-
-func reset_button() -> void:
+func activate_button() -> void:
+	disabled = false
 	modulate = Color(1,1,1,1)
 	tooltip_text = tooltip_string

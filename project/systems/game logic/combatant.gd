@@ -49,6 +49,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if active_in_combat:
+		if not current_target:
+			push_error("trying to attack, but i have no target")
+			return
 		increment_turn_timer(delta)
 
 func increment_turn_timer(delta:float) -> void:

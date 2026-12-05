@@ -10,7 +10,7 @@ var combatants:Array[Combatant]
 func _ready() -> void:
 	BasicEvents.ui_update.emit()
 	BasicEvents.start_combat.connect(start_combat)
-	GameflowEvents.start_new_combat.connect(prepare_combat)
+	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
 	
 	call_deferred("prepare_combat")
 
