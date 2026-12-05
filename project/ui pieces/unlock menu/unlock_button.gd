@@ -39,6 +39,8 @@ func update_display() -> void:
 	
 	tooltip_text = unlock_data.get_unlock_tooltip_text()
 	button.tooltip_text = unlock_data.get_cost_tooltip_text()
+	
+	check_if_activateable(unlock_data.cost_supply)
 
 func _on_texture_button_pressed() -> void:
 	if Economy.can_afford(unlock_data.cost_supply, unlock_data.cost_value):
