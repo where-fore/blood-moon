@@ -10,19 +10,10 @@ then from there:
 	- have combatmanager listen for a new_enemy signal
 	- replace the enemy_base_scene with new_enemy base scene/script
 	- ideally these guys don't have manually set-in-editor rewards, it's a balancedata thing
+
 - do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
 	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?
 
-
-
-
-there's a bug in the combat window, you seem to be able to start combat during the death animation despite the button being greyed out. can reproduce by spamming the combat button during death animation, and can crash the game by increasing the combat time scale enough to make a hit land while there's no enemy spawned in yet
-- fix the crash when landing a hit with no enemy - that's just unsafe, even if i fix the cause
-	- probably don't progress the turn if no target? when attacking, check if target exists?
-		- not sure how to get it to recheck targets.. maybe if told to attack without a target send a signal back out that combats fucked which resets it?
-- fix the button working sometimes when it's not supposed to
-	- match the visuals with it working at least
-also if you time scale up too fast, the death animation sorta breaks?
 
  
 `if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"`

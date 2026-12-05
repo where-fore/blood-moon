@@ -51,6 +51,7 @@ func _process(delta: float) -> void:
 	if active_in_combat:
 		if not current_target:
 			push_error("trying to attack, but i have no target")
+			#probably should send a signal to someone to fix this? ask combat manager to reset?
 			return
 		increment_turn_timer(delta)
 
