@@ -7,7 +7,7 @@ class_name UnlockData
 
 @export_group("Custom Script?")
 @export var uses_custom_script:bool = false
-@export var custom_script:UnlockScript
+@export var custom_script:GDScript
 
 @export_group("Adds Global Stats?")
 @export var adds_global_stats:bool = false
@@ -25,13 +25,22 @@ func activate_unlock() -> void:
 	Economy.remove_supply(cost_supply, cost_value)
 	
 	if uses_custom_script:
-		custom_script.activate()
+		run_custom_script()
 	
 	if adds_global_stats:
 		GlobalEffects.increase_additive_bonus(bonus_stat, bonus_value)
 	
 	if cost_increases:
 		increase_cost()
+
+func run_custom_script() -> void:
+	if not custom_script:
+		return
+	if not custom_script.can_instantiate():
+		return
+
+	var instance:UnlockScript = custom_script.new()
+	instance.activate()
 
 func increase_cost() -> void:
 	if not check_initialized_values():
@@ -50,13 +59,29 @@ func increase_cost() -> void:
 		cost_value += linear_step_size
 
 func get_unlock_tooltip_text() -> String:
-	var text_to_send:String = str("Increases ", Stats.display_names[bonus_stat], " by ", bonus_value)
-	if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"
+	var text_to_send:String = ""
+	
+	if custom_script:
+		text_to_send = get_custom_script_tooltip()
+		
+	if adds_global_stats:
+		text_to_send = str("Increases ", Stats.display_names[bonus_stat], " by ", bonus_value)
+		if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"
+	
 	return text_to_send
 
 func get_cost_tooltip_text() -> String:
 	var text_to_send:String = str("Costs ", cost_value, " ", SupplyNames.display_names[cost_supply.name])
 	return text_to_send
+
+func get_custom_script_tooltip() -> String:
+	if not custom_script:
+		return ""
+	if not custom_script.can_instantiate():
+		return ""
+	
+	var instance:UnlockScript = custom_script.new()
+	return instance.get_custom_tooltip()
 
 func check_initialized_values() -> bool:
 	match cost_increase_method:
