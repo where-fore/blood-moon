@@ -66,6 +66,9 @@ func take_damage(amount:int) -> void:
 		died.emit(self)
 
 func take_turn() -> void:
+	if not current_target:
+		push_error("trying to attack, but i have no target: ", name)
+		return
 	current_target.take_damage(current_attack)
 
 func reset_after_combat() -> void:
@@ -74,7 +77,6 @@ func reset_after_combat() -> void:
 	if controlled_by_player:
 		if current_sustained_damage >= current_max_health:
 			current_sustained_damage = 0
-
 
 func upgrade_over_time() -> void:
 	var multiplier:int = 7

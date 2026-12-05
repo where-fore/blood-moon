@@ -33,8 +33,8 @@ func update(combatant:Combatant) -> void:
 		turn_timer.update()
 
 func death_animation(_combatant_who_died:Combatant) -> void:
-	var animation_time:float = 1.0
-	var pause_time:float = 1.0
+	var animation_time:float = 1.0 / GlobalSettings.combat_time_scale
+	var pause_time:float = 1.0 / GlobalSettings.combat_time_scale
 	
 	death_colour.modulate = Color(1,1,1,0)
 	death_colour.visible = true
@@ -50,7 +50,7 @@ func death_animation(_combatant_who_died:Combatant) -> void:
 	UiEvents.death_animation_finished.emit()
 
 func hide_death_animation() -> void:
-	var animation_time:float = 1.0
+	var animation_time:float = 1.0 / GlobalSettings.combat_time_scale
 	var tween:Tween = create_tween()
 	tween.tween_property(death_colour, "modulate", Color(1,1,1,0), animation_time)
 	
