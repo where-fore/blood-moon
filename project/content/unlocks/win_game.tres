@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://caan5bhlntl76"]
+
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://content/supplies/xp.tres" id="1_4tp7l"]
+[ext_resource type="Script" uid="uid://bycq0p1u3bnq5" path="res://content/unlocks/win_game.gd" id="2_4tp7l"]
+[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="3_6nhy2"]
+
+[resource]
+script = ExtResource("3_6nhy2")
+description = "Ascend."
+cost_supply = ExtResource("1_4tp7l")
+cost_value = 100
+uses_custom_script = true
+custom_script = ExtResource("2_4tp7l")
+metadata/_custom_type_script = "uid://cgudcjlwli3cs"

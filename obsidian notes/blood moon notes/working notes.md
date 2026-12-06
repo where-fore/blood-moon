@@ -5,6 +5,8 @@ then from there:
 	- have a signal called by an unlock script to play that?
 	- maybe have a pause or stop function on other things (like current combat) and have them cease
 - have a "stronger enemies" unlock (that reward more like magic archery)
+	- prob have a new submenu here, skull icon or similar
+		- maybe get two resources for killing skeletons, skulls and xp, skulls for enemies?
 	- create new premade enemy scene
 		- should these be resources?
 	- have combatmanager listen for a new_enemy signal
@@ -14,6 +16,11 @@ then from there:
 - do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
 	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?
 
+would be neat to have a super strong enemy that you can unlock before you can beat, and beating it "wins" the game (later of course it's just an unlock, but some sort of obstacle to work towards/to strategize against)
+- frost armor (stuns for 1s when hit), retaliation (hits back when hit); anti speed
+- only fun if you have options/loadouts, not just sunk costs from leveling up
+
+having the xp gain be a pick-from-three instead of a menu seems like a good call
 
  
 `if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"`

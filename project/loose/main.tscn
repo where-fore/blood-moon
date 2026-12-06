@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://content/unlocks/basic_health_boost.tres" id="14_npwt7"]
 [ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://content/unlocks/unlock menus/basic_xp_menu.gd" id="15_obmf6"]
 [ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://content/unlocks/xp_per_kill.tres" id="17_xalbe"]
+[ext_resource type="Resource" uid="uid://caan5bhlntl76" path="res://content/unlocks/win_game.tres" id="18_qmb71"]
 [ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/won_game_screen.gd" id="19_nf78q"]
 [ext_resource type="PackedScene" uid="uid://dq8dbyqhsikqt" path="res://ui pieces/foundational/button_basic_icon.tscn" id="21_nf78q"]
 [ext_resource type="Script" uid="uid://c1s6gv52ouj73" path="res://systems/ui interpreter/begin_combat.gd" id="22_ireyf"]
@@ -83,10 +84,10 @@ mouse_filter = 2
 [node name="Combat" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=843963902 node_paths=PackedStringArray("submenu") instance=ExtResource("4_xalbe")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
-offset_left = -242.0
-offset_top = -63.0
-offset_right = -218.0
-offset_bottom = -39.0
+offset_left = -266.0
+offset_top = -74.0
+offset_right = -242.0
+offset_bottom = -50.0
 texture_normal = ExtResource("3_xalbe")
 submenu = NodePath("UIBoxStreamlined")
 
@@ -145,10 +146,10 @@ layout_mode = 2
 
 [node name="Training" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
-offset_left = -28.0
-offset_top = 31.0
-offset_right = -4.0
-offset_bottom = 55.0
+offset_left = -20.0
+offset_top = -35.0
+offset_right = 4.0
+offset_bottom = -11.0
 texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
 unlock_menu = NodePath("UIBoxStreamlined/UpgradeMenu")
@@ -166,7 +167,7 @@ grow_horizontal = 1
 
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
 layout_mode = 2
-unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe")])
+unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe"), ExtResource("18_qmb71")])
 activation_trigger_script = ExtResource("15_obmf6")
 
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
