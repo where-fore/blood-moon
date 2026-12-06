@@ -23,3 +23,6 @@ having to manually add the percentage sign to certain attributes will be forgott
 
 currently using 1.5 exponential factor manually set in 3 unlocks, would like Balance_Data equivalent
 - probably in BalanceData have an enum with basic frameworks (exponential gradual 1.5, linear cost=initial_cost, exponential insane 2.5, etc) - and pick from those with resource, or custom
+
+
+scrolling text as a class + resource data instead of one script would be great, for the game-win scroll

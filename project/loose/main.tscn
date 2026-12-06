@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://content/unlocks/basic_health_boost.tres" id="14_npwt7"]
 [ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://content/unlocks/unlock menus/basic_xp_menu.gd" id="15_obmf6"]
 [ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://content/unlocks/xp_per_kill.tres" id="17_xalbe"]
+[ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/won_game_screen.gd" id="19_nf78q"]
 [ext_resource type="PackedScene" uid="uid://dq8dbyqhsikqt" path="res://ui pieces/foundational/button_basic_icon.tscn" id="21_nf78q"]
 [ext_resource type="Script" uid="uid://c1s6gv52ouj73" path="res://systems/ui interpreter/begin_combat.gd" id="22_ireyf"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="23_u46kj"]
@@ -167,6 +168,38 @@ grow_horizontal = 1
 layout_mode = 2
 unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe")])
 activation_trigger_script = ExtResource("15_obmf6")
+
+[node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_nf78q")
+
+[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/WonGameScreen" unique_id=284468066]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36862746, 0.2509804, 0.4117647, 1)
+
+[node name="Label" type="Label" parent="MainGame/WindowBorder/Game/WonGameScreen" unique_id=908083782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Victory!
+
+You have triumphed for the good of all."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="OverlaidText" type="Panel" parent="MainGame/WindowBorder" unique_id=1676341060]
 custom_minimum_size = Vector2(0, 40)
