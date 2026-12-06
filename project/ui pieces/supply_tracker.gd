@@ -12,3 +12,4 @@ func setup(supply_to_track:Supply) -> void:
 func update_ui() -> void:
 	label.text = str(Economy.get_amount(supply_tracking))
 	icon.texture = supply_tracking.icon
+	tooltip_text = SupplyNames.display_names[supply_tracking.name]

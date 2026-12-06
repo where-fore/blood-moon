@@ -82,12 +82,13 @@ size_flags_vertical = 19
 mouse_filter = 2
 
 [node name="Combat" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=843963902 node_paths=PackedStringArray("submenu") instance=ExtResource("4_xalbe")]
-custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
 offset_left = -266.0
 offset_top = -74.0
 offset_right = -242.0
 offset_bottom = -50.0
+tooltip_text = "Combat
+Foes"
 texture_normal = ExtResource("3_xalbe")
 submenu = NodePath("UIBoxStreamlined")
 
@@ -150,6 +151,7 @@ offset_left = -20.0
 offset_top = -35.0
 offset_right = 4.0
 offset_bottom = -11.0
+tooltip_text = "Train"
 texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
 unlock_menu = NodePath("UIBoxStreamlined/UpgradeMenu")

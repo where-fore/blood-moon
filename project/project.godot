@@ -43,7 +43,7 @@ window/size/viewport_width=568
 window/size/viewport_height=320
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-mouse_cursor/tooltip_position_offset=Vector2(0, 0)
+mouse_cursor/tooltip_position_offset=Vector2(5, 5)
 
 [gui]
 

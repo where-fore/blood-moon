@@ -6,6 +6,8 @@ extends TextureButton
 var saved_tooltip_text:String
 
 func _ready() -> void:
+	saved_tooltip_text = tooltip_text
+	
 	if not submenu: push_error("did not assign export variable: 'submenu'")
 	submenu.visible = false
 	
