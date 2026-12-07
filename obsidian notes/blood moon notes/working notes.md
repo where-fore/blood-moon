@@ -1,9 +1,9 @@
 
-then from there:
 - ~~have a "win game" unlock~~
 	- ~~have a "you win" screen, starting disabled~~
 	- ~~have a signal called by an unlock script to play that?~~
 	- maybe have a pause or stop function on other things (like current combat) and have them cease
+
 - have a "stronger enemies" unlock (that reward more like magic archery)
 	- prob have a new submenu here, skull icon or similar
 		- maybe get two resources for killing skeletons, skulls and xp, skulls for enemies?
@@ -17,6 +17,7 @@ then from there:
 	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?
 
 would be good if certain unlocks within the menu had unlock behaviours too, not just the menu as a whole
+- the "win game" button probably shouldn't unlock until.. something?
 
 would be neat to have a super strong enemy that you can unlock before you can beat, and beating it "wins" the game (later of course it's just an unlock, but some sort of obstacle to work towards/to strategize against)
 - frost armor (stuns for 1s when hit), retaliation (hits back when hit); anti speed
