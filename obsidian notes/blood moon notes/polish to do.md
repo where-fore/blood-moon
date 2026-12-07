@@ -61,3 +61,7 @@ mouse_entered() -> void:
 
 so i can do a quick stylebox for tooltip, or i can do the full manager
 seems like for a ui mockup i can validate the font size with just a stylebox? the actual border changing colours etc is nice but should function identically resolution-wise, so it comes later
+
+## death animation / combat flow
+- do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
+	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?

@@ -50,7 +50,7 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="ResourceBar" parent="MainGame/WindowBorder/Game/VBoxContainer" unique_id=899445150 instance=ExtResource("2_tafwd")]
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar" unique_id=1021970872]
@@ -60,11 +60,14 @@ vertical_scroll_mode = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer" unique_id=1476059685]
 layout_mode = 2
-size_flags_horizontal = 19
-size_flags_vertical = 19
+size_flags_horizontal = 3
 alignment = 1
 
 [node name="SupplyTracker" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=1645751841 instance=ExtResource("32_rjmfi")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="SupplyTracker4" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=1007670772 instance=ExtResource("32_rjmfi")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
@@ -107,7 +110,7 @@ grow_horizontal = 1
 clip_contents = true
 layout_mode = 2
 
-[node name="Spacer" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=466240430 instance=ExtResource("2_wqdpu")]
+[node name="Spacer" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=111340164 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
 [node name="Hero" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1230312388 instance=ExtResource("6_yqr2s")]
