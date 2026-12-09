@@ -1,6 +1,6 @@
 extends UnlockScript
 
-var new_enemy:PackedScene = preload("res://content/combatants/stronger_enemy.tscn")
+var new_enemy:PackedScene = preload("res://content/unlocks/stronger enemy/stronger_enemy.tscn")
 
 func activate() -> void:
 	BasicEvents.new_enemy_type.emit(new_enemy)

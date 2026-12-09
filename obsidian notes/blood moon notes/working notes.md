@@ -10,6 +10,16 @@ i can try the more rogue-like build optimization path, add more depth to the com
 
 
 
+new enemy feature:
+- no going back, so if you rush it you soft lock your game
+	- maybe a tab menu here? choose the tab for the enemy you want?
+	- or just magic archery style they don't really fight back/soft lock, so it's a straight upgrade? just less efficient if you're not prepared than if you were?
+- no preview or anything for informed decision making
+	- game design question here of course
+	- but a populated tooltip/preview of their combat page would be cool
+- doesn't switch immediately which feels weird
+	- maybe check if combat_ongoing then swap?
+
 
 unlockdata should probably have a "one-time" feature - once unlocked, do it's stuff, then delete from menu etc
 

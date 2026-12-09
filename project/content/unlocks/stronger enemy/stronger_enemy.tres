@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://bnwl4xwpq386d"]
 
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://content/supplies/xp.tres" id="1_joemy"]
-[ext_resource type="Script" uid="uid://b1q7go1bhn6il" path="res://content/unlocks/stronger_enemy.gd" id="2_joemy"]
+[ext_resource type="Script" uid="uid://b1q7go1bhn6il" path="res://content/unlocks/stronger enemy/stronger_enemy.gd" id="2_joemy"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="3_0mi2r"]
 
 [resource]
