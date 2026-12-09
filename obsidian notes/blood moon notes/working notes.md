@@ -13,12 +13,16 @@ i can try the more rogue-like build optimization path, add more depth to the com
 new enemy feature:
 - no going back, so if you rush it you soft lock your game
 	- maybe a tab menu here? choose the tab for the enemy you want?
+		- this makes me think of some sort of roster of heroes and enemies, and you drag from the roster to the battlefield and connect them. so with one hero and two enemies you can just move em to the enemy you want, and with multiple heroes you can slap them wherever you want them
+			- and can organize it however you want? enemies included
 	- or just magic archery style they don't really fight back/soft lock, so it's a straight upgrade? just less efficient if you're not prepared than if you were?
 - no preview or anything for informed decision making
 	- game design question here of course
-	- but a populated tooltip/preview of their combat page would be cool
+	- but a populated tooltip/preview of their combat page would be cool?
 - doesn't switch immediately which feels weird
 	- maybe check if combat_ongoing then swap?
+		- there's no combat_ongoing, currently the combat button decides whether you're able to start a new combat or not, and the combat manager just handles what the button says
+		- i should probably have some sort of immutable-but-referenceable global state of "is combat going", for things like this. surely i'll have other things i don't want to interrupt combat for?
 
 
 unlockdata should probably have a "one-time" feature - once unlocked, do it's stuff, then delete from menu etc
