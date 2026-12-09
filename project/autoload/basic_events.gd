@@ -12,4 +12,5 @@ signal ready_to_spawn_new_enemy
 signal supply_add(supply:Supply, change:int)
 signal supply_remove(supply:Supply, change:int)
 signal won_game
+signal new_enemy_type(new_enemy:PackedScene)
 @warning_ignore_restore("unused_signal")

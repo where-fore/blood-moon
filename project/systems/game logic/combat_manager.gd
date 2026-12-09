@@ -10,6 +10,7 @@ var combatants:Array[Combatant]
 func _ready() -> void:
 	BasicEvents.ui_update.emit()
 	BasicEvents.start_combat.connect(start_combat)
+	BasicEvents.new_enemy_type.connect(queue_new_enemy_base)
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
 	
 	call_deferred("prepare_combat")
@@ -35,6 +36,7 @@ func prepare_combat() -> void:
 	enemy_combatant.current_target = player_combatant
 
 func create_combatant(combatant_base_scene:PackedScene) -> Combatant:
+	#should probably do some type checking in here or other validation?
 	var new_combatant:Combatant = combatant_base_scene.instantiate()
 	add_child(new_combatant)
 	new_combatant.died.connect(end_combat)
@@ -52,6 +54,9 @@ func end_combat(dead_combatant:Combatant) -> void:
 		combatants.erase(dead_combatant)
 		dead_combatant.queue_free()
 	end_of_combat_cleanup()
+
+func queue_new_enemy_base(new_enemy_base_scene:PackedScene) -> void:
+	enemy_combatant_base_scene = new_enemy_base_scene
 
 #func restart_game() -> void:
 #	end_of_combat_cleanup()

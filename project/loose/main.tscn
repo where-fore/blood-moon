@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://de8bdrfpdsd7y" path="res://content/unlocks/basic_speed_boost.tres" id="13_g13l7"]
 [ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://content/unlocks/basic_health_boost.tres" id="14_npwt7"]
 [ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://content/unlocks/unlock menus/basic_xp_menu.gd" id="15_obmf6"]
+[ext_resource type="Resource" uid="uid://bnwl4xwpq386d" path="res://content/unlocks/stronger_enemy.tres" id="17_1j0u7"]
 [ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://content/unlocks/xp_per_kill.tres" id="17_xalbe"]
 [ext_resource type="Resource" uid="uid://caan5bhlntl76" path="res://content/unlocks/win_game.tres" id="18_qmb71"]
 [ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/won_game_screen.gd" id="19_nf78q"]
@@ -172,7 +173,7 @@ grow_horizontal = 1
 
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
 layout_mode = 2
-unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe"), ExtResource("18_qmb71")])
+unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_1j0u7"), ExtResource("17_xalbe"), ExtResource("18_qmb71")])
 activation_trigger_script = ExtResource("15_obmf6")
 
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]

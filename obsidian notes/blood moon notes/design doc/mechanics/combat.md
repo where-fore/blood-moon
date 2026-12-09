@@ -45,3 +45,10 @@ and thus maybe provide a selection of enemies to slay, and give 2x rewards for s
 	- the turn based makes more sense to me. i assume it's a performance concern, signaling back and forth every 0.1 seconds instead of the combatant signaling when it's their turn, but surely that's completely meaningless performance.
 		- hm i think both are actually the same - and instead of checking player first then enemy, i should check who has the lowest cooldown and send that: -0.2 fires before -0.1s.
 		- if the idea is to add frame delta time into a sum of elapsed time, and resetting when elapsed time > cooldown, make sure to include the overage. otherwise the real time will slowly drift, especially at high speeds and/or low frame rates. instead of clamping the values and resetting to 0, keep the full true value, and subtract the cooldown from it - and while loop it if still above cooldown. note that exceptionally high speeds/low framerates will influence game **logic**
+
+
+
+## resources
+maybe get xp per damage dealt, like runescape - while not rewarding overkill? maybe also for damage taken? maybe not xp but "battle experience" or "scars" or whatever. but it's a nice reward structure that interacts with all the mechanics, risk-reward and the like
+
+## placeholder

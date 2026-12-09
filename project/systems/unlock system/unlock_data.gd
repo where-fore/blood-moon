@@ -21,6 +21,11 @@ enum CostIncreaseType {NONE, EXPONENTIAL, LINEAR}
 @export var exponent:float
 @export var linear_step_size:int
 
+func validate() -> void:
+	#run this from the unlock menu when populating
+	#there isn't a _ready() since this is just a piece of data, not a node
+	push_error("some of the exports weren't set up correctly")
+
 func activate_unlock() -> void:
 	Economy.remove_supply(cost_supply, cost_value)
 	

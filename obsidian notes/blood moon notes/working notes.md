@@ -1,14 +1,17 @@
 
-- have a "stronger enemies" unlock (that reward more like magic archery)
-	- prob have a new submenu here, skull icon or similar
-		- maybe get two resources for killing skeletons, skulls and xp, skulls for enemies?
-		- xp for damage dealt, skulls for victories?
-			- runescape-like where overkill doesn't count
-	- create new premade enemy scene
-		- should these be resources?
-	- have combatmanager listen for a new_enemy signal
-	- replace the enemy_base_scene with new_enemy base scene/script
-	- ideally these guys don't have manually set-in-editor rewards, it's a balancedata thing
+the current question is:
+what am i trying to test?
+
+i can simply clone magic archery to fair effect - add stronger enemies, progression tracks, the works
+
+i can try my weird time stuff, which i do think is cool, but is maybe "scope-creep" territory
+
+i can try the more rogue-like build optimization path, add more depth to the combat system, again scope worries nag me
+
+
+
+
+unlockdata should probably have a "one-time" feature - once unlocked, do it's stuff, then delete from menu etc
 
 
 would be good if certain unlocks within the menu had unlock behaviours too, not just the menu as a whole
@@ -32,3 +35,6 @@ currently using 1.5 exponential factor manually set in 3 unlocks, would like Bal
 
 
 scrolling text as a class + resource data instead of one script would be great, for the game-win scroll
+
+
+the popup ui thing isn't constrained to screen size, i know it's temporary but i really do need it to be (eg. type a really long description and it all clips out)
