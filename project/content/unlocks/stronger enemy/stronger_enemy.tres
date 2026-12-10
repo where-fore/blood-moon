@@ -9,6 +9,7 @@ script = ExtResource("3_0mi2r")
 description = "Confront nastier foes."
 cost_supply = ExtResource("1_joemy")
 cost_value = 35
+one_time_unlock = true
 uses_custom_script = true
 custom_script = ExtResource("2_joemy")
 metadata/_custom_type_script = "uid://cgudcjlwli3cs"

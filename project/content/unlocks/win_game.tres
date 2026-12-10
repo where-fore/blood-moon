@@ -9,6 +9,7 @@ script = ExtResource("3_6nhy2")
 description = "Ascend."
 cost_supply = ExtResource("1_4tp7l")
 cost_value = 300
+one_time_unlock = true
 uses_custom_script = true
 custom_script = ExtResource("2_4tp7l")
 metadata/_custom_type_script = "uid://cgudcjlwli3cs"

@@ -48,3 +48,7 @@ func create_new_button(unlock_data:UnlockData) -> void:
 	var new_button:UnlockButton = unlock_button_scene.instantiate()
 	new_button.setup(unlock_data)
 	add_child(new_button)
+	new_button.one_time_unlock_button_activated.connect(delete_unlock_buttion)
+
+func delete_unlock_buttion(button_to_delete:UnlockButton) -> void:
+	button_to_delete.queue_free()

@@ -8,8 +8,11 @@ var unlock_data:UnlockData
 
 var activateable:bool = false
 
+signal one_time_unlock_button_activated(unlock_button:UnlockButton)
+
 func setup(new_unlock_data:UnlockData) -> void:
 	unlock_data = new_unlock_data
+	unlock_data.one_time_unlock_activated.connect(send_one_time_signal)
 	
 	update_display()
 	
@@ -46,3 +49,6 @@ func _on_texture_button_pressed() -> void:
 	if Economy.can_afford(unlock_data.cost_supply, unlock_data.cost_value):
 		unlock_data.activate_unlock()
 		update_display()
+
+func send_one_time_signal() -> void:
+	one_time_unlock_button_activated.emit(self)

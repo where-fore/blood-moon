@@ -5,6 +5,9 @@ class_name UnlockData
 @export var cost_supply:Supply
 @export var cost_value:int
 
+@export_group("One Time Unlock?")
+@export var one_time_unlock:bool = false
+
 @export_group("Custom Script?")
 @export var uses_custom_script:bool = false
 @export var custom_script:GDScript
@@ -20,6 +23,9 @@ enum CostIncreaseType {NONE, EXPONENTIAL, LINEAR}
 @export var cost_increase_method:CostIncreaseType
 @export var exponent:float
 @export var linear_step_size:int
+
+signal one_time_unlock_activated
+
 
 func validate() -> void:
 	#run this from the unlock menu when populating
@@ -37,6 +43,9 @@ func activate_unlock() -> void:
 	
 	if cost_increases:
 		increase_cost()
+	
+	if one_time_unlock:
+		one_time_unlock_activated.emit()
 
 func run_custom_script() -> void:
 	if not custom_script:
