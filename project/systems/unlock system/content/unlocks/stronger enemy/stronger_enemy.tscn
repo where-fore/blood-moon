@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdy3flhl0t5r"]
+
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_keiop"]
+[ext_resource type="Texture2D" uid="uid://bpfb73ksmjydb" path="res://sprites/enemy_berserker.png" id="2_keiop"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="3_1xyrw"]
+
+[node name="Enemy" type="Node2D" unique_id=677038345]
+script = ExtResource("1_keiop")
+starting_max_health = 100
+starting_attack = 50
+base_attack_speed = 1.0
+portrait = ExtResource("2_keiop")
+supply_on_defeat = ExtResource("3_1xyrw")
+number_of_that_supply = 30
