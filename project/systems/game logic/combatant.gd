@@ -8,8 +8,7 @@ class_name Combatant
 @export var base_attack_speed_multiplier:int
 @export var portrait:Texture
 @export_category("Enemy Logic")
-@export var supply_on_defeat:Supply
-@export var number_of_that_supply:int
+@export var rewards:Dictionary[Supply, int]
 
 signal died(combatant:Combatant)
 
@@ -107,7 +106,8 @@ func send_ui_update() -> void:
 	UiEvents.combatant_ui_update.emit(self)
 
 func get_reward_for_defeat() -> void:
-	if not supply_on_defeat: push_error("was told to give a reward for defeating, but was not supplied a suitable reward. on: ", name)
-	if not number_of_that_supply: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
-	
-	BasicEvents.supply_add.emit(supply_on_defeat,number_of_that_supply)
+	if not rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
+	for reward_supply:Supply in rewards:
+		if not rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
+		
+		BasicEvents.supply_add.emit(reward_supply, rewards[reward_supply])

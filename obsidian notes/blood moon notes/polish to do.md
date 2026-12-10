@@ -65,3 +65,11 @@ seems like for a ui mockup i can validate the font size with just a stylebox? th
 ## death animation / combat flow
 - do something about the gamefeel of the death animations/new combat button? maybe the "start combat" button makes you select an enemy, instead of a greyed out button. more physical less interface friction
 	- imagining a grid of enemies, can click to see stats, or click combat then on them to battle them specifically?
+
+## scrolling text
+
+scrolling text as a class + resource data instead of one script would be great, for the game-win scroll
+- either make it a node with @export characteristics and parent_label, or make it a type of node that accepts a resource with the data set
+- not sure how to add custom script listening if it's just @export characteristics
+- but it feels like this should be a node-like component that i tack onto labels i want to have scroll functionality
+- maybe just hook them into label's on_show or on_update? and the label itself determines how its text updates with a basic script? and the component just auto scrolls whenever it changes?

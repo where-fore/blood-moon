@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_wt6kk"]
 [ext_resource type="Texture2D" uid="uid://dfay83r2c6v5v" path="res://sprites/enemy_skull.png" id="2_m4tjd"]
-[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="3_54all"]
+[ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="3_swb2p"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="4_lbo4j"]
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="5_lbo4j"]
 
 [node name="Enemy" type="Node2D" unique_id=677038345]
 script = ExtResource("1_wt6kk")
@@ -10,5 +12,7 @@ starting_max_health = 35
 starting_attack = 20
 base_attack_speed = 1.5
 portrait = ExtResource("2_m4tjd")
-supply_on_defeat = ExtResource("3_54all")
-number_of_that_supply = 5
+rewards = Dictionary[ExtResource("3_swb2p"), int]({
+ExtResource("4_lbo4j"): 5,
+ExtResource("5_lbo4j"): 1
+})

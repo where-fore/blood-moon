@@ -9,6 +9,17 @@ i can try my weird time stuff, which i do think is cool, but is maybe "scope-cre
 i can try the more rogue-like build optimization path, add more depth to the combat system, again scope worries nag me
 
 
+get a new visual mockup in, with the time changing and with menus, especially the combat left->right grid thing
+
+
+
+
+
+
+
+
+
+
 
 new enemy feature:
 - no going back, so if you rush it you soft lock your game
@@ -16,6 +27,7 @@ new enemy feature:
 		- this makes me think of some sort of roster of heroes and enemies, and you drag from the roster to the battlefield and connect them. so with one hero and two enemies you can just move em to the enemy you want, and with multiple heroes you can slap them wherever you want them
 			- and can organize it however you want? enemies included
 	- or just magic archery style they don't really fight back/soft lock, so it's a straight upgrade? just less efficient if you're not prepared than if you were?
+		- can just have them not reset when they kill you? but then an enemy who attacks before you do still soft locks, or has mega armor or whatever
 - no preview or anything for informed decision making
 	- game design question here of course
 	- but a populated tooltip/preview of their combat page would be cool?
@@ -39,11 +51,8 @@ having to manually add the percentage sign to certain attributes will be forgott
 - maybe just a global helper function? not sure the generalized use case, but maybe once i have a second use case i can find the common thread
 
 
-currently using 1.5 exponential factor manually set in 3 unlocks, would like Balance_Data equivalent
+currently using hardcoded exponential factor manually set in 3 unlocks, would like Balance_Data equivalent
 - probably in BalanceData have an enum with basic frameworks (exponential gradual 1.5, linear cost=initial_cost, exponential insane 2.5, etc) - and pick from those with resource, or custom
-
-
-scrolling text as a class + resource data instead of one script would be great, for the game-win scroll
 
 
 the popup ui thing isn't constrained to screen size, i know it's temporary but i really do need it to be (eg. type a really long description and it all clips out)
