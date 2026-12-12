@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://7vfs4kots2mw"]
 
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="1_5ue6i"]
-[ext_resource type="Script" uid="uid://ocu41y8lacir" path="res://systems/unlock system/content/unlocks/xp_per_kill_script.gd" id="2_0b504"]
+[ext_resource type="Script" uid="uid://ocu41y8lacir" path="res://systems/unlock system/content/basic xp menu/xp_per_kill_script.gd" id="2_0b504"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="2_5ue6i"]
 
 [resource]

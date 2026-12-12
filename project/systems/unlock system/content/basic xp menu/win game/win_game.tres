@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://caan5bhlntl76"]
 
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="1_l1bwo"]
-[ext_resource type="Script" uid="uid://bycq0p1u3bnq5" path="res://systems/unlock system/content/unlocks/win game/win_game.gd" id="2_dp1wv"]
-[ext_resource type="Script" uid="uid://0b108m341qxr" path="res://systems/unlock system/content/unlocks/win game/win_game_availability.gd" id="3_s26jg"]
+[ext_resource type="Script" uid="uid://bycq0p1u3bnq5" path="res://systems/unlock system/content/basic xp menu/win game/win_game.gd" id="2_dp1wv"]
+[ext_resource type="Script" uid="uid://0b108m341qxr" path="res://systems/unlock system/content/basic xp menu/win game/win_game_availability.gd" id="3_s26jg"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="4_sj8yc"]
 
 [resource]

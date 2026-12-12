@@ -8,19 +8,22 @@
 [ext_resource type="PackedScene" uid="uid://bhb073mvlb6mj" path="res://ui pieces/foundational/ui_box_elaborate.tscn" id="6_yqr2s"]
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="8_xalbe"]
 [ext_resource type="Script" uid="uid://clexac1mmhg6h" path="res://systems/game logic/combat_manager.gd" id="12_0vix3"]
-[ext_resource type="Resource" uid="uid://de8bdrfpdsd7y" path="res://systems/unlock system/content/unlocks/basic_speed_boost.tres" id="13_g13l7"]
-[ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://systems/unlock system/content/unlocks/basic_health_boost.tres" id="14_npwt7"]
-[ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://systems/unlock system/content/unlock menus/basic_xp_menu.gd" id="15_obmf6"]
-[ext_resource type="Resource" uid="uid://bnwl4xwpq386d" path="res://systems/unlock system/content/unlocks/stronger enemy/stronger_enemy.tres" id="17_1j0u7"]
-[ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://systems/unlock system/content/unlocks/xp_per_kill.tres" id="17_xalbe"]
-[ext_resource type="Resource" uid="uid://caan5bhlntl76" path="res://systems/unlock system/content/unlocks/win game/win_game.tres" id="18_qmb71"]
+[ext_resource type="Resource" uid="uid://de8bdrfpdsd7y" path="res://systems/unlock system/content/basic xp menu/basic_speed_boost.tres" id="13_g13l7"]
+[ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://systems/unlock system/content/basic xp menu/basic_health_boost.tres" id="14_npwt7"]
+[ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://systems/unlock system/content/basic xp menu/basic_xp_menu.gd" id="15_obmf6"]
+[ext_resource type="Resource" uid="uid://bnwl4xwpq386d" path="res://systems/unlock system/content/basic skull menu/stronger enemy/stronger_enemy.tres" id="17_1j0u7"]
+[ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://systems/unlock system/content/basic xp menu/xp_per_kill.tres" id="17_xalbe"]
+[ext_resource type="Resource" uid="uid://caan5bhlntl76" path="res://systems/unlock system/content/basic xp menu/win game/win_game.tres" id="18_qmb71"]
 [ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/won_game_screen.gd" id="19_nf78q"]
+[ext_resource type="Script" uid="uid://cxrank7vspejc" path="res://systems/unlock system/content/basic skull menu/basic_skull_menu.gd" id="21_ireyf"]
 [ext_resource type="PackedScene" uid="uid://dq8dbyqhsikqt" path="res://ui pieces/foundational/button_basic_icon.tscn" id="21_nf78q"]
+[ext_resource type="Texture2D" uid="uid://dfay83r2c6v5v" path="res://sprites/enemy_skull.png" id="21_rjmfi"]
 [ext_resource type="Script" uid="uid://c1s6gv52ouj73" path="res://systems/ui interpreter/begin_combat.gd" id="22_ireyf"]
+[ext_resource type="Resource" uid="uid://blita5nnk62rb" path="res://systems/unlock system/content/basic skull menu/strongest enemy/strongest_enemy.tres" id="22_u46kj"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="23_u46kj"]
 [ext_resource type="PackedScene" uid="uid://6sc78g8r4bu1" path="res://systems/unlock system/unlock_menu.tscn" id="24_u46kj"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="26_h0uu6"]
-[ext_resource type="Resource" uid="uid://dhq484dupwnm" path="res://systems/unlock system/content/unlocks/basic_attack_boost.tres" id="27_w1snj"]
+[ext_resource type="Resource" uid="uid://dhq484dupwnm" path="res://systems/unlock system/content/basic xp menu/basic_attack_boost.tres" id="27_w1snj"]
 [ext_resource type="Script" uid="uid://0o0t55ccpsu" path="res://systems/game logic/game_flow_manager.gd" id="30_1j0u7"]
 [ext_resource type="Script" uid="uid://6jgkwbsqcufi" path="res://systems/ui interpreter/ui_manager.gd" id="30_ireyf"]
 [ext_resource type="Script" uid="uid://bf00yq7px8vo4" path="res://systems/ui interpreter/supply_UI_manager.gd" id="31_ireyf"]
@@ -151,10 +154,10 @@ layout_mode = 2
 
 [node name="Training" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
-offset_left = -36.0
-offset_top = -19.0
-offset_right = -12.0
-offset_bottom = 5.0
+offset_left = -31.0
+offset_top = -55.0
+offset_right = -7.0
+offset_bottom = -31.0
 tooltip_text = "Train"
 texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
@@ -171,10 +174,45 @@ offset_right = 14.0
 offset_bottom = 7.0
 grow_horizontal = 1
 
+[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=1920525286]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
 layout_mode = 2
-unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe"), ExtResource("17_1j0u7"), ExtResource("18_qmb71")])
+unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe"), ExtResource("18_qmb71")])
 activation_trigger_script = ExtResource("15_obmf6")
+
+[node name="Witchery" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=209935401 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
+layout_mode = 1
+offset_left = -60.0
+offset_top = 14.0
+offset_right = -36.0
+offset_bottom = 38.0
+tooltip_text = "Train"
+texture_normal = ExtResource("21_rjmfi")
+submenu = NodePath("UIBoxElaborate")
+unlock_menu = NodePath("UIBoxElaborate/UpgradeMenu")
+
+[node name="UIBoxElaborate" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery" unique_id=1167529024 instance=ExtResource("6_yqr2s")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -85.0
+offset_right = 280.0
+offset_bottom = 85.0
+grow_horizontal = 1
+
+[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=1539342091]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=855781928 instance=ExtResource("24_u46kj")]
+layout_mode = 2
+unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("17_1j0u7"), ExtResource("22_u46kj")])
+activation_trigger_script = ExtResource("21_ireyf")
 
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
 visible = false

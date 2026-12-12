@@ -13,6 +13,6 @@ starting_attack = 50
 base_attack_speed = 1.0
 portrait = ExtResource("2_keiop")
 rewards = Dictionary[ExtResource("3_fjbc2"), int]({
-ExtResource("4_032qm"): 1,
+ExtResource("4_032qm"): 2,
 ExtResource("3_1xyrw"): 20
 })
