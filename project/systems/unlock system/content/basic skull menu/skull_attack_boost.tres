@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://damepbpxtyfu4"]
+
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="1_40k0a"]
+[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="2_a00dj"]
+[ext_resource type="Script" uid="uid://bt7xvcqqri56d" path="res://systems/unlock system/content/basic skull menu/skull_attack_multi_boost.gd" id="2_d2jle"]
+
+[resource]
+script = ExtResource("2_a00dj")
+description = "Study weaknesses."
+cost_supply = ExtResource("1_40k0a")
+cost_value = 10
+uses_custom_activation_script = true
+custom_activation_script = ExtResource("2_d2jle")
+metadata/_custom_type_script = "uid://cgudcjlwli3cs"

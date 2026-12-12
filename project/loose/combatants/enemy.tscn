@@ -16,3 +16,4 @@ rewards = Dictionary[ExtResource("3_swb2p"), int]({
 ExtResource("4_lbo4j"): 5,
 ExtResource("5_lbo4j"): 1
 })
+tags = Array[int]([0])

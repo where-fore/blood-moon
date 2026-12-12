@@ -9,6 +9,7 @@ class_name Combatant
 @export var portrait:Texture
 @export_category("Enemy Logic")
 @export var rewards:Dictionary[Supply, int]
+@export var tags:Array[Tags.Names]
 
 signal died(combatant:Combatant)
 
@@ -69,7 +70,16 @@ func take_turn() -> void:
 	if not current_target:
 		push_error("trying to attack, but i have no target: ", name)
 		return
-	current_target.take_damage(current_attack)
+	current_target.take_damage(calculate_damage_to_deal())
+
+func calculate_damage_to_deal() -> int:
+	var damage_to_return:int = current_attack
+	
+	if current_target.tags.has(Tags.Names.SKELETON):
+		@warning_ignore("narrowing_conversion")
+		damage_to_return *= GlobalEffects.damage_to_skeletons
+	
+	return damage_to_return
 
 func reset_after_combat() -> void:
 	elapsed_turn_timer = 0

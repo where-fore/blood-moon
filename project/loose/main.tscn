@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dfay83r2c6v5v" path="res://sprites/enemy_skull.png" id="21_rjmfi"]
 [ext_resource type="Script" uid="uid://c1s6gv52ouj73" path="res://systems/ui interpreter/begin_combat.gd" id="22_ireyf"]
 [ext_resource type="Resource" uid="uid://blita5nnk62rb" path="res://systems/unlock system/content/basic skull menu/strongest enemy/strongest_enemy.tres" id="22_u46kj"]
+[ext_resource type="Resource" uid="uid://damepbpxtyfu4" path="res://systems/unlock system/content/basic skull menu/skull_attack_boost.tres" id="23_cuuk2"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="23_u46kj"]
 [ext_resource type="PackedScene" uid="uid://6sc78g8r4bu1" path="res://systems/unlock system/unlock_menu.tscn" id="24_u46kj"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="26_h0uu6"]
@@ -211,7 +212,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=855781928 instance=ExtResource("24_u46kj")]
 layout_mode = 2
-unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("17_1j0u7"), ExtResource("22_u46kj")])
+unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("17_1j0u7"), ExtResource("22_u46kj"), ExtResource("23_cuuk2")])
 activation_trigger_script = ExtResource("21_ireyf")
 
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
