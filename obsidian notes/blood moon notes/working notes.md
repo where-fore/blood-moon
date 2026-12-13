@@ -53,6 +53,7 @@ having to manually add the percentage sign to certain attributes will be forgott
 
 currently using hardcoded exponential factor manually set in 3 unlocks, would like Balance_Data equivalent
 - probably in BalanceData have an enum with basic frameworks (exponential gradual 1.5, linear cost=initial_cost, exponential insane 2.5, etc) - and pick from those with resource, or custom
+- maybe just labels like BalanceData, reference an enum like current Supplies and Tags, and just add/edit those
 
 
 the popup ui thing isn't constrained to screen size, i know it's temporary but i really do need it to be (eg. type a really long description and it all clips out)
