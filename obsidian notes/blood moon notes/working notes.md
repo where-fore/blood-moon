@@ -56,3 +56,8 @@ currently using hardcoded exponential factor manually set in 3 unlocks, would li
 
 
 the popup ui thing isn't constrained to screen size, i know it's temporary but i really do need it to be (eg. type a really long description and it all clips out)
+
+
+expand this tag system
+- expose on ui somehow
+- figure out what i want to do with it more specifically?

@@ -27,3 +27,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_d35kp")
+
+[node name="Control" type="Control" parent="." unique_id=150832780]
+show_behind_parent = true
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1884924073]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

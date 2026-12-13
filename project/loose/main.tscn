@@ -103,8 +103,9 @@ submenu = NodePath("UIBoxStreamlined")
 [node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat" unique_id=892091800 instance=ExtResource("2_tafwd")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 1.1
 anchor_top = 0.5
+anchor_right = 1.1
 anchor_bottom = 0.5
 offset_top = -68.0
 offset_right = 184.0
@@ -167,17 +168,14 @@ unlock_menu = NodePath("UIBoxStreamlined/UpgradeMenu")
 [node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training" unique_id=1986422534 instance=ExtResource("2_tafwd")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 1.1
 anchor_top = 0.5
+anchor_right = 1.1
 anchor_bottom = 0.5
 offset_top = -7.0
 offset_right = 14.0
 offset_bottom = 7.0
 grow_horizontal = 1
-
-[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=1920525286]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
 
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
 layout_mode = 2
@@ -198,17 +196,14 @@ unlock_menu = NodePath("UIBoxElaborate/UpgradeMenu")
 [node name="UIBoxElaborate" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery" unique_id=1167529024 instance=ExtResource("6_yqr2s")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 1.1
 anchor_top = 0.5
+anchor_right = 1.1
 anchor_bottom = 0.5
 offset_top = -85.0
 offset_right = 280.0
 offset_bottom = 85.0
 grow_horizontal = 1
-
-[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=1539342091]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
 
 [node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=855781928 instance=ExtResource("24_u46kj")]
 layout_mode = 2
