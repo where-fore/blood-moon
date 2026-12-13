@@ -1,16 +1,24 @@
 
-the current question is:
-what am i trying to test?
+get the new visuals in
+- some sort of isometric map, with large/highlighted areas to click and do stuff (cave for combat, place for training?)
+- combat screen with choices of enemies
+	- not sure here. tabs with different previews? grid with small previews (just icons? and attack?) and clicking them takes you to them?
+	- probably write out all i have to see here then go from there
+- skill tree menu
+- time passing, probably a moon (phases? more blood like?)
+	- ramping weather effects would be cool but polish
 
-i can simply clone magic archery to fair effect - add stronger enemies, progression tracks, the works
+get the time system in
+- taking actions (probably just starting combat for now) advances time
+	- could have another thing here (study enemy?) takes time and makes you stronger
+- "new day" and "hit time limit"
+	- optional: get into the game loop of pass/fail
 
-i can try my weird time stuff, which i do think is cool, but is maybe "scope-creep" territory
+get some premise-writing in
+- check out "he is coming" opening blurb
+- tldr apocalypse soon, found a time amulet, used it to try again
 
-i can try the more rogue-like build optimization path, add more depth to the combat system, again scope worries nag me
-
-
-get a new visual mockup in, with the time changing and with menus, especially the combat left->right grid thing
-
+get some cool persistent skill tree unlocks
 
 
 
@@ -62,3 +70,10 @@ the popup ui thing isn't constrained to screen size, i know it's temporary but i
 expand this tag system
 - expose on ui somehow
 - figure out what i want to do with it more specifically?
+
+
+random ui elements have hardcoded editor tooltips, would love to pull that from a database somewhere for easy perusal/editing
+- just needs a unique custom script for every object with a tooltip
+	- not sure how to handle this with packed scenes duplicated
+		- i guess i can always have a tooltip enum choice, and the packed scene has an @export tooltip_preset
+		- with optional "custom" which spits out a warning and a link to the node, but works

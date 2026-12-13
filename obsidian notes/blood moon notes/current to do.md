@@ -5,15 +5,24 @@
 		- ~~overall map. click on dungeon, it opens a submenu. click on home, it closes that and opens another submenu~~
 		- ~~or a tab based, click tab at bottom to swap panels~~
 	- ~~have a game won screen (maybe flood the screen purple and do black text)~~
-- get advanced loop in
+
+- validate time loop / forced prestige
 	- game action costs "time" resource
-	- sun travels overhead or other way to show time passing
-	- day ends
-		- probably nothing actually happens here except time resets, but could try to add effects
-- even more advanced
-	- prestige loop in. restart, except keep some stuff. meta progression skill tree
-	- fail condition, which you have to prestige to beat
+		- sun travels overhead or other way to show time passing
+		- probably day-day changes, things getting worse? moon getting more red? fog effects? rain and thunder more common/stronger?
+		- all of that probably puts us closer to the "isometric map of village" setup, than my current blank-ui canvas.![[Pasted image 20261213145701.png]]
+- prestige setup
+	- skill tree with powerful, persistent unlocks
+- failure condition / final goal
 
 
-- consider: what do i need to test and validate before moving forward
-	- i know that basic idle combat + resources is good and fun. that's what i'm building now. what can i build that answers a question?
+
+so my big question right now is if forced-prestige (on day 7 or whatever) works
+- i want to make the expectation clear that it's happening, and you keep something
+	- probably cutscene/writing based here, not very mechanical. maybe some upgrades (or upgrade ui's like "the skill tree") have a categorical description
+- the idea is to be a "rogue-like" where you're trying to succeed, but it's incremental in that you always take power with you to the next run. you will eventually succeed, and get to try many "different builds" along the way
+- i wouldn't be surprised if finding out it all goes away at day 7 is just a quit moment
+	- probably give a big burst of perpetual gains at the end here
+	- so i need to make the perpetual gains very exciting to get, probably have a midgame one
+	- okay so maybe some sort of skill tree with powerful unlocks (like tower wizard), and getting one feels great midgame. then at the end get two? but reset
+	- and start again with the three skill points
