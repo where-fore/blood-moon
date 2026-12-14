@@ -28,6 +28,7 @@ Economy="*uid://dygyjs571bbpq"
 GlobalEffects="*uid://bk4gb5y7k8xic"
 Tags="*uid://cc0gfu5oborb1"
 BalanceData="*uid://nwv3cplk3yka"
+TimeOfDay="*uid://1y6ofx4k53nx"
 
 [debug]
 

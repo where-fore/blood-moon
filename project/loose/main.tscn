@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://damepbpxtyfu4" path="res://systems/unlock system/content/basic skull menu/skull_attack_boost.tres" id="23_cuuk2"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="23_u46kj"]
 [ext_resource type="PackedScene" uid="uid://6sc78g8r4bu1" path="res://systems/unlock system/unlock_menu.tscn" id="24_u46kj"]
+[ext_resource type="Script" uid="uid://bx50v5gh0autf" path="res://systems/time system/time_display.gd" id="25_q5k8v"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="26_h0uu6"]
 [ext_resource type="Resource" uid="uid://dhq484dupwnm" path="res://systems/unlock system/content/basic xp menu/basic_attack_boost.tres" id="27_w1snj"]
 [ext_resource type="Script" uid="uid://0o0t55ccpsu" path="res://systems/game logic/game_flow_manager.gd" id="30_1j0u7"]
@@ -182,34 +183,47 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_right = 0.0
-offset_top = -102.0
-offset_right = 82.0
+offset_top = -130.0
+offset_right = 93.0
 grow_horizontal = 1
 grow_vertical = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MainGame/WindowBorder/Game/ResourceBar" unique_id=1021970872]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game/ResourceBar" unique_id=957665257]
 layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer" unique_id=1021970872]
+layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer" unique_id=1603916647]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer" unique_id=1603916647]
 layout_mode = 2
 
-[node name="SupplyTracker" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=1645751841 instance=ExtResource("32_rjmfi")]
+[node name="SupplyTracker" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1645751841 instance=ExtResource("32_rjmfi")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
-[node name="SupplyTracker4" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=1007670772 instance=ExtResource("32_rjmfi")]
+[node name="SupplyTracker4" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1007670772 instance=ExtResource("32_rjmfi")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
-[node name="SupplyTracker2" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=362445453 instance=ExtResource("32_rjmfi")]
+[node name="SupplyTracker2" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=362445453 instance=ExtResource("32_rjmfi")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
-[node name="SupplyTracker3" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=2014926299 instance=ExtResource("32_rjmfi")]
+[node name="SupplyTracker3" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2014926299 instance=ExtResource("32_rjmfi")]
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
+
+[node name="TimeDisplay" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer" unique_id=1736770207 instance=ExtResource("8_xalbe")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/TimeDisplay" unique_id=472793035]
+layout_mode = 2
+theme_override_font_sizes/font_size = 4
+text = "time of day: 6"
+script = ExtResource("25_q5k8v")
 
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
 visible = false
@@ -285,7 +299,7 @@ enemy_combatant = NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStrea
 [node name="SupplyUIManager" type="Node2D" parent="UIManager" unique_id=1548352465 node_paths=PackedStringArray("home_for_supply_trackers")]
 script = ExtResource("31_ireyf")
 supply_tracker_base_scene = ExtResource("32_rjmfi")
-home_for_supply_trackers = NodePath("../../MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer")
+home_for_supply_trackers = NodePath("../../MainGame/WindowBorder/Game/ResourceBar/VBoxContainer/ScrollContainer/VBoxContainer")
 
 [node name="DebugManager" type="Node2D" parent="." unique_id=1958524432]
 script = ExtResource("35_q5k8v")

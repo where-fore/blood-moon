@@ -8,6 +8,7 @@ func _ready() -> void:
 
 func on_pressed() -> void:
 	BasicEvents.start_combat.emit()
+	BasicEvents.time_step_passed.emit()
 	deactivate_button()
 
 func deactivate_button() -> void:

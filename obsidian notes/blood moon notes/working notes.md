@@ -17,6 +17,9 @@ get the time system in
 get some premise-writing in
 - check out "he is coming" opening blurb
 - tldr apocalypse soon, found a time amulet, used it to try again
+	- for editor work: probably have a "main game scene" which is what i have now, main.tscn, which gets loaded by a "intro blurb" scene. working in the editor, i use main.tscn and f6 play current scene, but the main game loads off "intro blurb" scene so the website/playables always run from that
+	- or something similar, but i want to maintain that the web version starts at the player-facing start, and there's an easy way for me to quickly test a feature -- and i like the main.tscn entire scene structure, i think?
+		- maybe some sort of 1-9 skip-to-content debug tools?
 
 get some cool persistent skill tree unlocks
 

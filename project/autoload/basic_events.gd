@@ -13,4 +13,5 @@ signal supply_add(supply:Supply, change:int)
 signal supply_remove(supply:Supply, change:int)
 signal won_game
 signal new_enemy_type(new_enemy:PackedScene)
+signal time_step_passed
 @warning_ignore_restore("unused_signal")
