@@ -45,51 +45,17 @@ metadata/_edit_lock_ = true
 [node name="Game" type="Control" parent="MainGame/WindowBorder" unique_id=445792644]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game" unique_id=609691381]
+[node name="Town" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1675164465]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 0
-
-[node name="ResourceBar" parent="MainGame/WindowBorder/Game/VBoxContainer" unique_id=899445150 instance=ExtResource("2_tafwd")]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar" unique_id=1021970872]
-layout_mode = 2
-horizontal_scroll_mode = 3
-vertical_scroll_mode = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer" unique_id=1476059685]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="SupplyTracker" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=1645751841 instance=ExtResource("32_rjmfi")]
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-
-[node name="SupplyTracker4" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=1007670772 instance=ExtResource("32_rjmfi")]
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-
-[node name="SupplyTracker2" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=362445453 instance=ExtResource("32_rjmfi")]
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-
-[node name="SupplyTracker3" parent="MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer" unique_id=2014926299 instance=ExtResource("32_rjmfi")]
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-
-[node name="Town" type="Control" parent="MainGame/WindowBorder/Game/VBoxContainer" unique_id=1675164465]
-layout_mode = 2
 size_flags_vertical = 19
 mouse_filter = 2
 
-[node name="Combat" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=843963902 node_paths=PackedStringArray("submenu") instance=ExtResource("4_xalbe")]
+[node name="Combat" parent="MainGame/WindowBorder/Game/Town" unique_id=843963902 node_paths=PackedStringArray("submenu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
 offset_left = -266.0
 offset_top = -74.0
@@ -100,7 +66,7 @@ Foes"
 texture_normal = ExtResource("3_xalbe")
 submenu = NodePath("UIBoxStreamlined")
 
-[node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat" unique_id=892091800 instance=ExtResource("2_tafwd")]
+[node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/Town/Combat" unique_id=892091800 instance=ExtResource("2_tafwd")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.1
@@ -112,37 +78,37 @@ offset_right = 184.0
 offset_bottom = 68.0
 grow_horizontal = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined" unique_id=1208593396]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined" unique_id=1208593396]
 clip_contents = true
 layout_mode = 2
 
-[node name="Spacer" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=111340164 instance=ExtResource("2_wqdpu")]
+[node name="Spacer" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=111340164 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Hero" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1230312388 instance=ExtResource("6_yqr2s")]
+[node name="Hero" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1230312388 instance=ExtResource("6_yqr2s")]
 layout_mode = 2
 
-[node name="CombatantSmall" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero" unique_id=1546746057 instance=ExtResource("4_f4q0r")]
+[node name="CombatantSmall" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero" unique_id=1546746057 instance=ExtResource("4_f4q0r")]
 layout_mode = 2
 
-[node name="Spacer2" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=226584502 instance=ExtResource("2_wqdpu")]
+[node name="Spacer2" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=226584502 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Enemy" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=149422266 instance=ExtResource("8_xalbe")]
+[node name="Enemy" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=149422266 instance=ExtResource("8_xalbe")]
 layout_mode = 2
 
-[node name="CombatantSmall" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy" unique_id=1585932579 instance=ExtResource("4_f4q0r")]
+[node name="CombatantSmall" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy" unique_id=1585932579 instance=ExtResource("4_f4q0r")]
 layout_mode = 2
 
-[node name="Spacer3" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1767361082 instance=ExtResource("2_wqdpu")]
+[node name="Spacer3" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1767361082 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Buttons" type="Control" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1705712804]
+[node name="Buttons" type="Control" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=1705712804]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 19
 
-[node name="PauseButton" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons" unique_id=1105146277 instance=ExtResource("21_nf78q")]
+[node name="PauseButton" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons" unique_id=1105146277 instance=ExtResource("21_nf78q")]
 layout_mode = 1
 offset_left = -12.0
 offset_top = -12.0
@@ -151,10 +117,10 @@ offset_bottom = 12.0
 texture_normal = ExtResource("3_xalbe")
 script = ExtResource("22_ireyf")
 
-[node name="Spacer4" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=361296694 instance=ExtResource("2_wqdpu")]
+[node name="Spacer4" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=361296694 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
-[node name="Training" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
+[node name="Training" parent="MainGame/WindowBorder/Game/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
 offset_left = -31.0
 offset_top = -55.0
@@ -165,7 +131,7 @@ texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
 unlock_menu = NodePath("UIBoxStreamlined/UpgradeMenu")
 
-[node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training" unique_id=1986422534 instance=ExtResource("2_tafwd")]
+[node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/Town/Training" unique_id=1986422534 instance=ExtResource("2_tafwd")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.1
@@ -177,12 +143,12 @@ offset_right = 14.0
 offset_bottom = 7.0
 grow_horizontal = 1
 
-[node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
+[node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/Town/Training/UIBoxStreamlined" unique_id=939565118 instance=ExtResource("24_u46kj")]
 layout_mode = 2
 unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), ExtResource("13_g13l7"), ExtResource("14_npwt7"), ExtResource("17_xalbe"), ExtResource("18_qmb71")])
 activation_trigger_script = ExtResource("15_obmf6")
 
-[node name="Witchery" parent="MainGame/WindowBorder/Game/VBoxContainer/Town" unique_id=209935401 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
+[node name="Witchery" parent="MainGame/WindowBorder/Game/Town" unique_id=209935401 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
 layout_mode = 1
 offset_left = -60.0
 offset_top = 14.0
@@ -193,7 +159,7 @@ texture_normal = ExtResource("21_rjmfi")
 submenu = NodePath("UIBoxElaborate")
 unlock_menu = NodePath("UIBoxElaborate/UpgradeMenu")
 
-[node name="UIBoxElaborate" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery" unique_id=1167529024 instance=ExtResource("6_yqr2s")]
+[node name="UIBoxElaborate" parent="MainGame/WindowBorder/Game/Town/Witchery" unique_id=1167529024 instance=ExtResource("6_yqr2s")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.1
@@ -205,15 +171,49 @@ offset_right = 280.0
 offset_bottom = 85.0
 grow_horizontal = 1
 
-[node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/VBoxContainer/Town/Witchery/UIBoxElaborate" unique_id=855781928 instance=ExtResource("24_u46kj")]
+[node name="UpgradeMenu" parent="MainGame/WindowBorder/Game/Town/Witchery/UIBoxElaborate" unique_id=855781928 instance=ExtResource("24_u46kj")]
 layout_mode = 2
 unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("17_1j0u7"), ExtResource("22_u46kj"), ExtResource("23_cuuk2")])
 activation_trigger_script = ExtResource("21_ireyf")
 
+[node name="ResourceBar" parent="MainGame/WindowBorder/Game" unique_id=899445150 instance=ExtResource("2_tafwd")]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -102.0
+offset_right = 82.0
+grow_horizontal = 1
+grow_vertical = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainGame/WindowBorder/Game/ResourceBar" unique_id=1021970872]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer" unique_id=1603916647]
+layout_mode = 2
+
+[node name="SupplyTracker" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=1645751841 instance=ExtResource("32_rjmfi")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="SupplyTracker4" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=1007670772 instance=ExtResource("32_rjmfi")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="SupplyTracker2" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=362445453 instance=ExtResource("32_rjmfi")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
+[node name="SupplyTracker3" parent="MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer" unique_id=2014926299 instance=ExtResource("32_rjmfi")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
 visible = false
-layout_mode = 1
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -279,13 +279,13 @@ enemy_combatant_base_scene = ExtResource("36_1fc2u")
 
 [node name="UIManager" type="Node2D" parent="." unique_id=1224659959 node_paths=PackedStringArray("player_combatant", "enemy_combatant")]
 script = ExtResource("30_ireyf")
-player_combatant = NodePath("../MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero/CombatantSmall")
-enemy_combatant = NodePath("../MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy/CombatantSmall")
+player_combatant = NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero/CombatantSmall")
+enemy_combatant = NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy/CombatantSmall")
 
 [node name="SupplyUIManager" type="Node2D" parent="UIManager" unique_id=1548352465 node_paths=PackedStringArray("home_for_supply_trackers")]
 script = ExtResource("31_ireyf")
 supply_tracker_base_scene = ExtResource("32_rjmfi")
-home_for_supply_trackers = NodePath("../../MainGame/WindowBorder/Game/VBoxContainer/ResourceBar/ScrollContainer/HBoxContainer")
+home_for_supply_trackers = NodePath("../../MainGame/WindowBorder/Game/ResourceBar/ScrollContainer/VBoxContainer")
 
 [node name="DebugManager" type="Node2D" parent="." unique_id=1958524432]
 script = ExtResource("35_q5k8v")
@@ -294,4 +294,4 @@ script = ExtResource("35_q5k8v")
 position = Vector2(154, 45)
 script = ExtResource("30_1j0u7")
 
-[connection signal="pressed" from="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/VBoxContainer/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
+[connection signal="pressed" from="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
