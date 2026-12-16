@@ -9,10 +9,11 @@ get the new visuals in
 	- ramping weather effects would be cool but polish
 
 get the time system in
-- taking actions (probably just starting combat for now) advances time
+- ~~taking actions (probably just starting combat for now) advances time~~
 	- could have another thing here (study enemy?) takes time and makes you stronger
-- "new day" and "hit time limit"
+- ~~"new day" and~~ ~~"hit time limit"~~
 	- optional: get into the game loop of pass/fail
+		- probably need the below cutscenes in first
 
 get some premise-writing in
 - check out "he is coming" opening blurb
