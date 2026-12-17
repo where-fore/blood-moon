@@ -37,6 +37,9 @@
 [ext_resource type="PackedScene" uid="uid://cj3lkwi5lkv4j" path="res://loose/combatants/player.tscn" id="35_w1snj"]
 [ext_resource type="PackedScene" uid="uid://dk6a5xx2ybrrb" path="res://loose/combatants/enemy.tscn" id="36_1fc2u"]
 [ext_resource type="Script" uid="uid://r2elol7ll63j" path="res://ui pieces/scrolling_text.gd" id="36_h0uu6"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="37_w1snj"]
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="38_1fc2u"]
+[ext_resource type="Resource" uid="uid://c7kgekhmb45k5" path="res://systems/supply system/content/hearts.tres" id="39_4jf3o"]
 
 [node name="Main" type="Node2D" unique_id=383782260]
 
@@ -227,7 +230,7 @@ theme_override_font_sizes/font_size = 4
 text = "time of day: 6"
 script = ExtResource("25_q5k8v")
 
-[node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799]
+[node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_display")]
 visible = false
 anchors_preset = 0
 anchor_right = 1.0
@@ -235,6 +238,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("19_nf78q")
+text_display = NodePath("Label")
 
 [node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/WonGameScreen" unique_id=284468066]
 layout_mode = 1
@@ -252,7 +256,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Victory!
+text = "Placeholder!
 
 You have triumphed for the good of all."
 horizontal_alignment = 1
@@ -317,6 +321,9 @@ home_for_supply_trackers = NodePath("../../MainGame/WindowBorder/Game/ResourceBa
 
 [node name="DebugManager" type="Node2D" parent="." unique_id=1958524432]
 script = ExtResource("35_q5k8v")
+supply_on_1_key = ExtResource("37_w1snj")
+supply_on_2_key = ExtResource("38_1fc2u")
+supply_on_3_key = ExtResource("39_4jf3o")
 
 [node name="GameFlowManager" type="Node2D" parent="." unique_id=435619535]
 position = Vector2(154, 45)

@@ -81,3 +81,7 @@ random ui elements have hardcoded editor tooltips, would love to pull that from 
 	- not sure how to handle this with packed scenes duplicated
 		- i guess i can always have a tooltip enum choice, and the packed scene has an @export tooltip_preset
 		- with optional "custom" which spits out a warning and a link to the node, but works
+
+
+basicevents.supply_add and economy.add_supply sorta do the same thing but it's fucked. clean up which should be called where. some things connect to supply_add which can be bypassed by economy.add_supply
+- probably keep economy and delete basicevents, and have economy send out an update signal which things can subscribe to
