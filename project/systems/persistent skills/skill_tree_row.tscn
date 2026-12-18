@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dfoe3j1eoax1l"]
+
+[ext_resource type="Script" uid="uid://cjl3xcbtboviu" path="res://systems/persistent skills/skill_tree_row.gd" id="1_cogjg"]
+
+[node name="SkillTreeRow" type="HBoxContainer" unique_id=1189128627]
+alignment = 1
+script = ExtResource("1_cogjg")
