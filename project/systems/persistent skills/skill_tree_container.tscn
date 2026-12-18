@@ -1,7 +1,21 @@
 [gd_scene format=3 uid="uid://b3y8dm1uqbvh7"]
 
+[ext_resource type="PackedScene" uid="uid://bhb073mvlb6mj" path="res://ui pieces/foundational/ui_box_elaborate.tscn" id="1_idiht"]
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="1_wiexe"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="2_glo4v"]
+[ext_resource type="PackedScene" uid="uid://b7fjh8x3yifx4" path="res://ui pieces/foundational/spacer.tscn" id="2_xg87e"]
+[ext_resource type="Texture2D" uid="uid://cdrdpsiijftie" path="res://sprites/dexterity.png" id="5_176f4"]
+[ext_resource type="Texture2D" uid="uid://gw80on1ihg7f" path="res://sprites/heart.png" id="6_gpv52"]
+[ext_resource type="Texture2D" uid="uid://c0ly6ter3l7b5" path="res://sprites/pike.png" id="7_cf127"]
+[ext_resource type="Texture2D" uid="uid://cect2om3lj2nf" path="res://sprites/hook_sword.png" id="8_1vtuq"]
+[ext_resource type="Texture2D" uid="uid://dv45rgm1kh7m7" path="res://sprites/armor_dark.png" id="10_7m3qc"]
+[ext_resource type="PackedScene" uid="uid://qitlrbu24iwa" path="res://systems/persistent skills/skill_button.tscn" id="10_idiht"]
+[ext_resource type="Texture2D" uid="uid://cxg0kn5on3sye" path="res://sprites/double_sided_axe.png" id="10_xg87e"]
+[ext_resource type="Texture2D" uid="uid://b848ow16ocra5" path="res://sprites/blood.png" id="11_fskd4"]
+[ext_resource type="Texture2D" uid="uid://cfxrxb5l0btjy" path="res://sprites/fire.png" id="12_st55q"]
+[ext_resource type="Texture2D" uid="uid://ildac3ca21lt" path="res://sprites/ruby_orb.png" id="14_c7log"]
+[ext_resource type="Texture2D" uid="uid://bqvrgxqf3iis3" path="res://sprites/gaudy_ruby_ring.png" id="14_xg87e"]
+[ext_resource type="Texture2D" uid="uid://c2ue421pg42he" path="res://sprites/transformed_cultist.png" id="15_84oq2"]
 
 [node name="SkillTreeContainer" type="Panel" unique_id=835685369]
 anchors_preset = 15
@@ -10,74 +24,99 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UIBoxMinimal" parent="." unique_id=1542736023 instance=ExtResource("1_wiexe")]
+[node name="UIBoxElaborate" parent="." unique_id=1542736023 instance=ExtResource("1_idiht")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
 
-[node name="TextureRect" type="TextureRect" parent="UIBoxMinimal" unique_id=1707664230]
+[node name="VBoxContainer" type="VBoxContainer" parent="UIBoxElaborate" unique_id=963761996]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("2_glo4v")
 
-[node name="UIBoxMinimal2" parent="." unique_id=1817109356 instance=ExtResource("1_wiexe")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 36.0
-offset_top = -53.0
-offset_right = 62.0
-offset_bottom = -27.0
-
-[node name="TextureRect" type="TextureRect" parent="UIBoxMinimal2" unique_id=1074527100]
+[node name="Spacer" parent="UIBoxElaborate/VBoxContainer" unique_id=466240430 instance=ExtResource("2_xg87e")]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("2_glo4v")
 
-[node name="UIBoxMinimal3" parent="." unique_id=1998148931 instance=ExtResource("1_wiexe")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -53.0
-offset_right = 12.0
-offset_bottom = -27.0
-
-[node name="TextureRect" type="TextureRect" parent="UIBoxMinimal3" unique_id=400257227]
+[node name="HBoxContainer" type="HBoxContainer" parent="UIBoxElaborate/VBoxContainer" unique_id=985910799]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("2_glo4v")
 
-[node name="UIBoxMinimal4" parent="." unique_id=915745760 instance=ExtResource("1_wiexe")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -59.0
-offset_top = -54.0
-offset_right = -33.0
-offset_bottom = -28.0
-
-[node name="TextureRect" type="TextureRect" parent="UIBoxMinimal4" unique_id=228304286]
+[node name="VBoxContainer" type="VBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer" unique_id=372718638]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("2_glo4v")
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=499455239]
+layout_mode = 2
+
+[node name="UIBoxMinimal" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1975757016 instance=ExtResource("1_wiexe")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal" unique_id=641555770]
+layout_mode = 2
+alignment = 1
+
+[node name="SkillButton" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/HBoxContainer" unique_id=1896045176 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("2_glo4v")
+
+[node name="SkillButton2" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/HBoxContainer" unique_id=835187198 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("5_176f4")
+
+[node name="SkillButton3" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/HBoxContainer" unique_id=2006693531 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("6_gpv52")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1767929255]
+layout_mode = 2
+
+[node name="UIBoxMinimal" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1780851869 instance=ExtResource("1_wiexe")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/UIBoxMinimal" unique_id=1351890372]
+layout_mode = 2
+alignment = 1
+
+[node name="SkillButton" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/UIBoxMinimal/HBoxContainer" unique_id=353132285 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("7_cf127")
+
+[node name="SkillButton2" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/UIBoxMinimal/HBoxContainer" unique_id=513988777 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("8_1vtuq")
+
+[node name="SkillButton3" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/UIBoxMinimal/HBoxContainer" unique_id=372214578 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("10_xg87e")
+
+[node name="SkillButton4" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/UIBoxMinimal/HBoxContainer" unique_id=921226678 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("10_7m3qc")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1484998123]
+layout_mode = 2
+
+[node name="UIBoxMinimal" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3" unique_id=1007118599 instance=ExtResource("1_wiexe")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal" unique_id=939199167]
+layout_mode = 2
+alignment = 1
+
+[node name="SkillButton" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/HBoxContainer" unique_id=1536898847 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("12_st55q")
+
+[node name="SkillButton2" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/HBoxContainer" unique_id=140476054 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("11_fskd4")
+
+[node name="SkillButton3" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/HBoxContainer" unique_id=236801686 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("14_xg87e")
+
+[node name="SkillButton4" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/HBoxContainer" unique_id=217447190 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("14_c7log")
+
+[node name="SkillButton5" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/HBoxContainer" unique_id=80431884 instance=ExtResource("10_idiht")]
+layout_mode = 2
+texture_normal = ExtResource("15_84oq2")
+
+[node name="Spacer2" parent="UIBoxElaborate/VBoxContainer" unique_id=1717924102 instance=ExtResource("2_xg87e")]
+layout_mode = 2
