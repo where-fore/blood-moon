@@ -2,6 +2,7 @@ extends Node2D
 
 @export var player_combatant_base_scene:PackedScene
 @export var enemy_combatant_base_scene:PackedScene
+@export var final_boss_combatant_base_scene:PackedScene
 var player_combatant:Combatant
 var enemy_combatant:Combatant
 var combatants:Array[Combatant]

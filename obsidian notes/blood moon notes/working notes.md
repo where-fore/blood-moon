@@ -4,16 +4,19 @@ get the new visuals in
 - combat screen with choices of enemies
 	- not sure here. tabs with different previews? grid with small previews (just icons? and attack?) and clicking them takes you to them?
 	- probably write out all i have to see here then go from there
-- skill tree menu
+- ~~skill tree menu~~
 - time passing, probably a moon (phases? more blood like?)
 	- ramping weather effects would be cool but polish
+- a big enemy would be cool, full screen size not just a lil icon
 
-get the time system in
-- ~~taking actions (probably just starting combat for now) advances time~~
-	- could have another thing here (study enemy?) takes time and makes you stronger
-- ~~"new day" and~~ ~~"hit time limit"~~
-	- optional: get into the game loop of pass/fail
-		- probably need the below cutscenes in first
+have a win/prestige condition
+- first lets try a lofty boss who hits very hard, and dying to them loses the game
+	- probably a different combat screen? combat manager ends combat, deletes enemy, resets player, sends player to the new screen and runs a is_lethal combat
+- have the prestige tree with a few choices, scaling in power
+	- expose it after a "loss"
+- have a time limit which triggers that above boss fight
+
+
 
 get some premise-writing in
 - check out "he is coming" opening blurb
@@ -22,15 +25,19 @@ get some premise-writing in
 	- or something similar, but i want to maintain that the web version starts at the player-facing start, and there's an easy way for me to quickly test a feature -- and i like the main.tscn entire scene structure, i think?
 		- maybe some sort of 1-9 skip-to-content debug tools?
 
-get some cool persistent skill tree unlocks
+he is coming like - checkpoint minibosses every few days, instead of just pass/fail at end?
 
 
 
 
 
 
+not sure on final boss uncertainty. i think i want the fights long, but then you can probably do the math in your head before it's over. phases? random chance? obscure exact values (until researched ala magic tower)?
 
 
+
+
+combat manger combatant_base_scene really should be a combatantData resource that's hardcoded, and a combat_base_scene that is a blank slate to apply data to
 
 
 new enemy feature:

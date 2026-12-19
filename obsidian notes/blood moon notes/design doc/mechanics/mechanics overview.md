@@ -6,7 +6,7 @@
 		- benefit is no need to balance it, since you're expected to win every fight
 	- this is a big scope creep hole, i think it's a core feature but it is very easy to get too bogged down here
 - time-before-the-end system
-	- each action costs a time resource (can unlock a toggle to auto-redo them). once enough time elapses, the day completes.
+	- each action costs a time resource. once enough time elapses, the day completes.
 		- consider instead of a resource drain, a progression gate
 			- either you need certain upgrades to reach values (100x power when unlocking so you're not literally gated, just practically - like magic tower)
 			- or you need certain resources to purchase the next day (age of empire feudal age cost)

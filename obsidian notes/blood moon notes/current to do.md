@@ -23,6 +23,6 @@ so my big question right now is if forced-prestige (on day 7 or whatever) works
 - the idea is to be a "rogue-like" where you're trying to succeed, but it's incremental in that you always take power with you to the next run. you will eventually succeed, and get to try many "different builds" along the way
 - i wouldn't be surprised if finding out it all goes away at day 7 is just a quit moment
 	- probably give a big burst of perpetual gains at the end here
-	- so i need to make the perpetual gains very exciting to get, probably have a midgame one
-	- okay so maybe some sort of skill tree with powerful unlocks (like tower wizard), and getting one feels great midgame. then at the end get two? but reset
+	- so i need to make the perpetual gains very exciting to get, probably have a midgame one  to establish context
+	- okay so maybe some sort of skill tree with powerful unlocks (like tower wizard), and getting one feels great midgame. then at the end get two? but reset - make them build on each other or multiplicative somehow, so you really want more than 1
 	- and start again with the three skill points
