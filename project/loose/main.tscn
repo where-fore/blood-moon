@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://6sc78g8r4bu1" path="res://systems/unlock system/unlock_menu.tscn" id="24_u46kj"]
 [ext_resource type="Script" uid="uid://bx50v5gh0autf" path="res://systems/time system/time_display.gd" id="25_q5k8v"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="26_h0uu6"]
+[ext_resource type="Script" uid="uid://2je5jp4hrcau" path="res://systems/game logic/boss_battle.gd" id="26_n2yam"]
 [ext_resource type="Script" uid="uid://def3t14kdtyqt" path="res://systems/persistent skills/skill_tree_menu.gd" id="27_q5k8v"]
 [ext_resource type="Resource" uid="uid://dhq484dupwnm" path="res://systems/unlock system/content/basic xp menu/basic_attack_boost.tres" id="27_w1snj"]
 [ext_resource type="PackedScene" uid="uid://b3y8dm1uqbvh7" path="res://systems/persistent skills/skill_tree_container.tscn" id="28_h0uu6"]
@@ -231,6 +232,43 @@ theme_override_font_sizes/font_size = 4
 text = "time of day: 6"
 script = ExtResource("25_q5k8v")
 
+[node name="BossBattle" type="Control" parent="MainGame/WindowBorder/Game" unique_id=2018485312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("26_n2yam")
+
+[node name="UIBoxElaborate" parent="MainGame/WindowBorder/Game/BossBattle" unique_id=1370493736 instance=ExtResource("6_yqr2s")]
+layout_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate" unique_id=1631598742]
+layout_mode = 2
+
+[node name="Spacer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer" unique_id=466240430 instance=ExtResource("2_wqdpu")]
+layout_mode = 2
+
+[node name="CombatantUISmall" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer" unique_id=1820696189 instance=ExtResource("4_f4q0r")]
+layout_mode = 2
+
+[node name="Spacer2" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer" unique_id=87382504 instance=ExtResource("2_wqdpu")]
+layout_mode = 2
+
+[node name="CombatantUISmall2" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer" unique_id=290439511 instance=ExtResource("4_f4q0r")]
+layout_mode = 2
+
+[node name="Spacer3" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer" unique_id=1082405714 instance=ExtResource("2_wqdpu")]
+layout_mode = 2
+
+[node name="CombatButton" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate" unique_id=115277839 instance=ExtResource("21_nf78q")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = ExtResource("3_xalbe")
+script = ExtResource("22_ireyf")
+
 [node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_display")]
 visible = false
 anchors_preset = 0
@@ -311,10 +349,10 @@ player_combatant_base_scene = ExtResource("35_w1snj")
 enemy_combatant_base_scene = ExtResource("36_1fc2u")
 final_boss_combatant_base_scene = ExtResource("34_3mydj")
 
-[node name="UIManager" type="Node2D" parent="." unique_id=1224659959 node_paths=PackedStringArray("player_combatant", "enemy_combatant")]
+[node name="UIManager" type="Node2D" parent="." unique_id=1224659959 node_paths=PackedStringArray("player_combatants", "enemy_combatants")]
 script = ExtResource("30_ireyf")
-player_combatant = NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero/CombatantSmall")
-enemy_combatant = NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy/CombatantSmall")
+player_combatants = [NodePath("../MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer/CombatantUISmall"), NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Hero/CombatantSmall")]
+enemy_combatants = [NodePath("../MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Enemy/CombatantSmall"), NodePath("../MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/HBoxContainer/CombatantUISmall2")]
 
 [node name="SupplyUIManager" type="Node2D" parent="UIManager" unique_id=1548352465 node_paths=PackedStringArray("home_for_supply_trackers")]
 script = ExtResource("31_ireyf")
@@ -332,3 +370,4 @@ position = Vector2(154, 45)
 script = ExtResource("30_1j0u7")
 
 [connection signal="pressed" from="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
+[connection signal="pressed" from="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" to="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" method="on_pressed"]

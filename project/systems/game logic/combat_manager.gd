@@ -13,6 +13,7 @@ func _ready() -> void:
 	BasicEvents.start_combat.connect(start_combat)
 	BasicEvents.new_enemy_type.connect(queue_new_enemy_base)
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
+	DebugEvents.begin_boss_battle.connect(begin_out_of_time_boss_battle)
 	
 	call_deferred("prepare_combat")
 
@@ -52,9 +53,12 @@ func end_combat(dead_combatant:Combatant) -> void:
 		pass
 	else:
 		dead_combatant.get_reward_for_defeat()
-		combatants.erase(dead_combatant)
-		dead_combatant.queue_free()
+		remove_combatant_from_memory(dead_combatant)
 	end_of_combat_cleanup()
+
+func remove_combatant_from_memory(combatant:Combatant) -> void:
+		combatants.erase(combatant)
+		combatant.queue_free()
 
 func queue_new_enemy_base(new_enemy_base_scene:PackedScene) -> void:
 	enemy_combatant_base_scene = new_enemy_base_scene
@@ -73,3 +77,20 @@ func end_of_combat_cleanup() -> void:
 	for combatant:Combatant in combatants:
 		combatant.active_in_combat = false
 		combatant.reset_after_combat()
+
+func begin_out_of_time_boss_battle() -> void:
+	prepare_boss_battle(final_boss_combatant_base_scene)
+
+func prepare_boss_battle(boss_enemy_scene:PackedScene) -> void:
+	enemy_combatant_base_scene = boss_enemy_scene
+	
+	for combatant:Combatant in combatants:
+		if not combatant.controlled_by_player:
+			remove_combatant_from_memory(combatant)
+	
+	end_of_combat_cleanup()
+	
+	prepare_combat()
+	
+	GameflowEvents.begin_boss_battle.emit()
+	
