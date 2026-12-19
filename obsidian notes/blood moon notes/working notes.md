@@ -1,17 +1,24 @@
 
 boss battle
-- isn't lethal yet
-- doesn't reset your hp or anything
 - the boss ui combatant is death animating like the regular enemy one, and if you swap during it you can see the death animation
 	- can have a transition delay or whatever but this thing should not be animating
 - doesn't look cool yet
 	- probably make some ui_combatant_large with bigger icons or something
+	- some decoration or animation for the blank screen would be cool
+- doesn't flow in game yet
+	- currently "5" debug key
+		- disable that
+		- tie to a time limit? a button on ui for now?
+			- "challenge progenitor" button somewhere? costs 10 skulls?
+	- doesn't lead to skill tree afterwards, just a debug "died for real" message
+	- skill tree doesn't do anything or lead back into restarted game
+		- game doesn't restart
 
 
 
 
 
-
+enemy ui hp resets before death animation plays
 
 
 
