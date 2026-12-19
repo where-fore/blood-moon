@@ -1,4 +1,21 @@
 
+boss battle
+- isn't lethal yet
+- doesn't reset your hp or anything
+- the boss ui combatant is death animating like the regular enemy one, and if you swap during it you can see the death animation
+	- can have a transition delay or whatever but this thing should not be animating
+- doesn't look cool yet
+	- probably make some ui_combatant_large with bigger icons or something
+
+
+
+
+
+
+
+
+
+
 get the new visuals in
 - some sort of isometric map, with large/highlighted areas to click and do stuff (cave for combat, place for training?)
 - combat screen with choices of enemies

@@ -65,6 +65,7 @@ func take_damage(amount:int) -> void:
 	current_sustained_damage += amount
 	if current_sustained_damage >= current_max_health:
 		died.emit(self)
+		current_sustained_damage = 0
 
 func take_turn() -> void:
 	if not current_target:
@@ -81,12 +82,11 @@ func calculate_damage_to_deal() -> int:
 	
 	return damage_to_return
 
-func reset_after_combat() -> void:
+func reset_after_combat(full_reset:bool = false) -> void:
 	elapsed_turn_timer = 0
-	if not controlled_by_player: current_sustained_damage = 0
-	if controlled_by_player:
-		if current_sustained_damage >= current_max_health:
-			current_sustained_damage = 0
+	
+	if not controlled_by_player or full_reset:
+		current_sustained_damage = 0
 
 func upgrade_over_time() -> void:
 	var multiplier:int = 7

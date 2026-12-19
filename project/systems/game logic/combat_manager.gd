@@ -7,6 +7,8 @@ var player_combatant:Combatant
 var enemy_combatant:Combatant
 var combatants:Array[Combatant]
 
+var in_a_lethal_fight:bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	BasicEvents.ui_update.emit()
@@ -50,7 +52,10 @@ func start_combat() -> void:
 
 func end_combat(dead_combatant:Combatant) -> void:
 	if dead_combatant.controlled_by_player:
-		pass
+		if in_a_lethal_fight:
+			print_debug("died for real")
+		else:
+			pass
 	else:
 		dead_combatant.get_reward_for_defeat()
 		remove_combatant_from_memory(dead_combatant)
@@ -90,7 +95,12 @@ func prepare_boss_battle(boss_enemy_scene:PackedScene) -> void:
 	
 	end_of_combat_cleanup()
 	
+	for combatant:Combatant in combatants:
+		if combatant.controlled_by_player:
+			combatant.reset_after_combat(true)
+	
 	prepare_combat()
 	
-	GameflowEvents.begin_boss_battle.emit()
+	in_a_lethal_fight = true
 	
+	GameflowEvents.begin_boss_battle.emit()
