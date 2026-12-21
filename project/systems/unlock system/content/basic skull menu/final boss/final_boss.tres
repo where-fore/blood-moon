@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3 uid="uid://h1a6jxppio3t"]
+
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="1_5wgom"]
+[ext_resource type="Script" uid="uid://csagx32osn13m" path="res://systems/unlock system/content/basic skull menu/final boss/final_boss.gd" id="2_mvto7"]
+[ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="3_fohgi"]
+[ext_resource type="Script" uid="uid://b07w4ikl7khq1" path="res://systems/unlock system/content/basic skull menu/final boss/final_boss_availability.gd" id="3_v5ora"]
+
+[resource]
+script = ExtResource("3_fohgi")
+description = "Confront the Progenitor"
+cost_supply = ExtResource("1_5wgom")
+cost_value = 30
+uses_custom_availability_script = true
+custom_availability_script = ExtResource("3_v5ora")
+uses_custom_activation_script = true
+custom_activation_script = ExtResource("2_mvto7")
+one_time_unlock = true
+metadata/_custom_type_script = "uid://cgudcjlwli3cs"

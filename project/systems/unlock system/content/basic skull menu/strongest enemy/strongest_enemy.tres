@@ -8,7 +8,7 @@
 script = ExtResource("3_5cdx5")
 description = "Confront legendary foes."
 cost_supply = ExtResource("1_pw55p")
-cost_value = 30
+cost_value = 20
 uses_custom_activation_script = true
 custom_activation_script = ExtResource("2_psaji")
 one_time_unlock = true

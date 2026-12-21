@@ -15,7 +15,7 @@ func _ready() -> void:
 	BasicEvents.start_combat.connect(start_combat)
 	BasicEvents.new_enemy_type.connect(queue_new_enemy_base)
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
-	DebugEvents.begin_boss_battle.connect(begin_out_of_time_boss_battle)
+	GameflowEvents.prepare_boss_battle.connect(begin_out_of_time_boss_battle)
 	
 	call_deferred("prepare_combat")
 

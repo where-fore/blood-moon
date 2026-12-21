@@ -1,24 +1,34 @@
 
 boss battle
-- the boss ui combatant is death animating like the regular enemy one, and if you swap during it you can see the death animation
-	- can have a transition delay or whatever but this thing should not be animating
+
 - doesn't look cool yet
-	- probably make some ui_combatant_large with bigger icons or something
-	- some decoration or animation for the blank screen would be cool
+	- ~~probably make some ui_combatant_large with bigger icons or something~~
+	- some decoration or animation for the blank screen would be cool, stars twinkling or rain falling or whatever
+		- probably polish creep but it would be a fun touch
 - doesn't flow in game yet
-	- currently "5" debug key
-		- disable that
-		- tie to a time limit? a button on ui for now?
-			- "challenge progenitor" button somewhere? costs 10 skulls?
-	- doesn't lead to skill tree afterwards, just a debug "died for real" message
+	- ~~currently "5" debug key~~
+		- ~~disable that~~
+		- ~~tie to a time limit? a button on ui for now?~~
+			- ~~"challenge progenitor" button somewhere? costs 10 skulls?~~
+	- dying doesn't lead to skill tree afterwards, just a debug "died for real" message
+	- winning doesn't lead to a win game screen
 	- skill tree doesn't do anything or lead back into restarted game
 		- game doesn't restart
 
 
 
+unlocking enemies should probably be an order, nastier->legendary->progenitor, not just kinda randomly becoming available? but i do like the idea of knowing what you're working towards... at least i should code a system to support chained unlocks because i will probably want that at some point
+- maybe the unlock has an @export for "next-in-chain" which takes an unlock, and it sends that up to the menu when it gets unlocked?
+	- but then in further links i can't see where its origin is...
+- could do a convoluted signal chain, which is fine enough but kinda feels like hardcoding for nothing. i guess the above @export is as well. maybe unlock_chains autoload which tracks this progress, and individual unlocks listen for unlockChain.chain_progressed(StringName, int), and match stringName and int to their chain and step?
+	- enums again baby
 
 
 enemy ui hp resets before death animation plays
+
+the boss ui combatant is death animating like the regular enemy one, and if you swap during it you can see the death animation
+- can have a transition delay or whatever but this thing should not be animating
+
 
 
 
@@ -32,13 +42,6 @@ get the new visuals in
 - time passing, probably a moon (phases? more blood like?)
 	- ramping weather effects would be cool but polish
 - a big enemy would be cool, full screen size not just a lil icon
-
-have a win/prestige condition
-- first lets try a lofty boss who hits very hard, and dying to them loses the game
-	- probably a different combat screen? combat manager ends combat, deletes enemy, resets player, sends player to the new screen and runs a is_lethal combat
-- have the prestige tree with a few choices, scaling in power
-	- expose it after a "loss"
-- have a time limit which triggers that above boss fight
 
 
 

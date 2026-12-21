@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c63lloqrr63fn"]
+
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_v8jfg"]
+[ext_resource type="Texture2D" uid="uid://bvc5364as44d7" path="res://sprites/magic_cultist.png" id="2_g8kwr"]
+[ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="3_itfng"]
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="4_vwuqh"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="5_jlmn3"]
+
+[node name="Enemy" type="Node2D" unique_id=677038345]
+script = ExtResource("1_v8jfg")
+starting_max_health = 400
+starting_attack = 400
+base_attack_speed = 3.0
+portrait = ExtResource("2_g8kwr")
+rewards = Dictionary[ExtResource("3_itfng"), int]({
+ExtResource("4_vwuqh"): 3,
+ExtResource("5_jlmn3"): 50
+})
+tags = Array[int]([0])
