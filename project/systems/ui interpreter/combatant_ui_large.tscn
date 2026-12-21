@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://ocm0kbxhnrhx"]
+
+[ext_resource type="Script" uid="uid://dxpeesw3qdsj0" path="res://systems/ui interpreter/ui_combatant.gd" id="1_kyw5t"]
+[ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="2_0g0ev"]
+[ext_resource type="Texture2D" uid="uid://bgv0xar3ewpfd" path="res://sprites/player.png" id="3_c6lni"]
+[ext_resource type="PackedScene" uid="uid://bqoxy48346yrt" path="res://ui pieces/turn_bar.tscn" id="4_xs1ik"]
+[ext_resource type="PackedScene" uid="uid://b7fjh8x3yifx4" path="res://ui pieces/foundational/spacer.tscn" id="5_r017b"]
+[ext_resource type="Texture2D" uid="uid://gw80on1ihg7f" path="res://sprites/heart.png" id="6_qfi4m"]
+[ext_resource type="Texture2D" uid="uid://k4ccseptpqxp" path="res://sprites/sword_basic.png" id="7_ehf23"]
+[ext_resource type="Texture2D" uid="uid://cdrdpsiijftie" path="res://sprites/dexterity.png" id="8_yuuce"]
+
+[node name="CombatantUILarge" type="Control" unique_id=1820696189 node_paths=PackedStringArray("health_label", "attack_label", "speed_label", "turn_timer", "portrait", "death_colour")]
+custom_minimum_size = Vector2(80, 140)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kyw5t")
+health_label = NodePath("VBoxContainer/Health/Label")
+attack_label = NodePath("VBoxContainer/Attack/Label")
+speed_label = NodePath("VBoxContainer/AttackSpeed/Label")
+turn_timer = NodePath("VBoxContainer/ProgressBar")
+portrait = NodePath("VBoxContainer/Portrait/TextureRect")
+death_colour = NodePath("ColorRect")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1546746057]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -54.0
+offset_right = 22.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Portrait" parent="VBoxContainer" unique_id=1542736023 instance=ExtResource("2_0g0ev")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Portrait" unique_id=287151698]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("3_c6lni")
+
+[node name="ProgressBar" parent="VBoxContainer" unique_id=263909228 instance=ExtResource("4_xs1ik")]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+
+[node name="Spacer" parent="VBoxContainer" unique_id=466240430 instance=ExtResource("5_r017b")]
+layout_mode = 2
+
+[node name="Health" type="HBoxContainer" parent="VBoxContainer" unique_id=1403224137]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Health" unique_id=1269069817]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("6_qfi4m")
+
+[node name="Label" type="Label" parent="VBoxContainer/Health" unique_id=917310753]
+layout_mode = 2
+text = "200"
+
+[node name="Attack" type="HBoxContainer" parent="VBoxContainer" unique_id=271412414]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Attack" unique_id=1426411502]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("7_ehf23")
+
+[node name="Label" type="Label" parent="VBoxContainer/Attack" unique_id=2069828441]
+layout_mode = 2
+text = "30"
+
+[node name="AttackSpeed" type="HBoxContainer" parent="VBoxContainer" unique_id=1659483848]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/AttackSpeed" unique_id=1834148012]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("8_yuuce")
+
+[node name="Label" type="Label" parent="VBoxContainer/AttackSpeed" unique_id=1660374282]
+layout_mode = 2
+text = "30"
+
+[node name="Spacer2" parent="VBoxContainer" unique_id=783695406 instance=ExtResource("5_r017b")]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1004988674]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.49411765, 0.12156863, 0.13725491, 1)
