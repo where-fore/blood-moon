@@ -26,7 +26,7 @@
 [ext_resource type="Script" uid="uid://bx50v5gh0autf" path="res://systems/time system/time_display.gd" id="25_q5k8v"]
 [ext_resource type="Script" uid="uid://cgudcjlwli3cs" path="res://systems/unlock system/unlock_data.gd" id="26_h0uu6"]
 [ext_resource type="Script" uid="uid://2je5jp4hrcau" path="res://systems/game logic/boss_battle.gd" id="26_n2yam"]
-[ext_resource type="Script" uid="uid://def3t14kdtyqt" path="res://systems/persistent skills/skill_tree_menu.gd" id="27_q5k8v"]
+[ext_resource type="Script" uid="uid://def3t14kdtyqt" path="res://systems/persistent skills/skill_tree_parent.gd" id="27_q5k8v"]
 [ext_resource type="Resource" uid="uid://dhq484dupwnm" path="res://systems/unlock system/content/basic xp menu/basic_attack_boost.tres" id="27_w1snj"]
 [ext_resource type="PackedScene" uid="uid://ocm0kbxhnrhx" path="res://systems/ui interpreter/combatant_ui_large.tscn" id="27_y81kt"]
 [ext_resource type="PackedScene" uid="uid://b3y8dm1uqbvh7" path="res://systems/persistent skills/skill_tree_container.tscn" id="28_h0uu6"]

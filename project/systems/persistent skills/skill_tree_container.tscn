@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b3y8dm1uqbvh7"]
 
+[ext_resource type="Script" uid="uid://bm2h4hdttuoh7" path="res://systems/persistent skills/skill_tree_menu.gd" id="1_cf127"]
 [ext_resource type="PackedScene" uid="uid://bhb073mvlb6mj" path="res://ui pieces/foundational/ui_box_elaborate.tscn" id="1_idiht"]
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="1_wiexe"]
 [ext_resource type="Texture2D" uid="uid://bjkc5itfgl2aa" path="res://sprites/strength.png" id="2_glo4v"]
@@ -17,16 +18,30 @@
 [ext_resource type="Texture2D" uid="uid://ildac3ca21lt" path="res://sprites/ruby_orb.png" id="14_c7log"]
 [ext_resource type="Texture2D" uid="uid://bqvrgxqf3iis3" path="res://sprites/gaudy_ruby_ring.png" id="14_xg87e"]
 [ext_resource type="Texture2D" uid="uid://c2ue421pg42he" path="res://sprites/transformed_cultist.png" id="15_84oq2"]
+[ext_resource type="Texture2D" uid="uid://biuwkkifh6i77" path="res://sprites/hourglass_large.png" id="18_gpv52"]
 
-[node name="SkillTreeContainer" type="Panel" unique_id=835685369]
+[node name="SkillTreeContainer" type="Panel" unique_id=835685369 node_paths=PackedStringArray("backdrop", "skill_row_array", "continue_button_parent", "continue_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_cf127")
+backdrop = NodePath("UIBoxElaborate/TextureRect")
+skill_row_array = [NodePath("UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer"), NodePath("UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2"), NodePath("UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3")]
+continue_button_parent = NodePath("UIBoxElaborate/ContinueButton")
+continue_button = NodePath("UIBoxElaborate/ContinueButton/UIBoxMinimal/HBoxContainer/TextureButton")
 
 [node name="UIBoxElaborate" parent="." unique_id=1542736023 instance=ExtResource("1_idiht")]
 layout_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="UIBoxElaborate" unique_id=318063079]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("18_gpv52")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UIBoxElaborate" unique_id=963761996]
 layout_mode = 2
@@ -118,5 +133,39 @@ texture_normal = ExtResource("15_84oq2")
 
 [node name="Spacer2" parent="UIBoxElaborate/VBoxContainer" unique_id=1717924102 instance=ExtResource("2_xg87e")]
 layout_mode = 2
+
+[node name="ContinueButton" type="Control" parent="UIBoxElaborate" unique_id=1054537022]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="UIBoxMinimal" parent="UIBoxElaborate/ContinueButton" unique_id=1350884129 instance=ExtResource("1_wiexe")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+offset_left = -140.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIBoxElaborate/ContinueButton/UIBoxMinimal" unique_id=1181486745]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="UIBoxElaborate/ContinueButton/UIBoxMinimal/HBoxContainer" unique_id=1582861333]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="Label" type="Label" parent="UIBoxElaborate/ContinueButton/UIBoxMinimal/HBoxContainer/TextureButton" unique_id=755302877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+text = "Awake again..."
+
+[connection signal="pressed" from="UIBoxElaborate/ContinueButton/UIBoxMinimal/HBoxContainer/TextureButton" to="." method="_on_continue_button_pressed"]
 
 [editable path="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer3/UIBoxMinimal/SkillTreeRow"]

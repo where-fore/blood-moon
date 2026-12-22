@@ -16,6 +16,11 @@ boss battle
 		- game doesn't restart
 
 
+boss -> text full screen -> hourglass skill tree scene, click, 
+
+
+
+
 
 unlocking enemies should probably be an order, nastier->legendary->progenitor, not just kinda randomly becoming available? but i do like the idea of knowing what you're working towards... at least i should code a system to support chained unlocks because i will probably want that at some point
 - maybe the unlock has an @export for "next-in-chain" which takes an unlock, and it sends that up to the menu when it gets unlocked?
