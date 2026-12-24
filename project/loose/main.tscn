@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://fb3tsrcfa70h" path="res://systems/unlock system/content/basic xp menu/basic_xp_menu.gd" id="15_obmf6"]
 [ext_resource type="Resource" uid="uid://bnwl4xwpq386d" path="res://systems/unlock system/content/basic skull menu/stronger enemy/stronger_enemy.tres" id="17_1j0u7"]
 [ext_resource type="Resource" uid="uid://7vfs4kots2mw" path="res://systems/unlock system/content/basic xp menu/xp_per_kill.tres" id="17_xalbe"]
-[ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/won_game_screen.gd" id="19_nf78q"]
+[ext_resource type="Script" uid="uid://ksvn0flb1rwq" path="res://ui pieces/full_screen_text.gd" id="19_nf78q"]
 [ext_resource type="Script" uid="uid://cxrank7vspejc" path="res://systems/unlock system/content/basic skull menu/basic_skull_menu.gd" id="21_ireyf"]
 [ext_resource type="PackedScene" uid="uid://dq8dbyqhsikqt" path="res://ui pieces/foundational/button_basic_icon.tscn" id="21_nf78q"]
 [ext_resource type="Texture2D" uid="uid://dfay83r2c6v5v" path="res://sprites/enemy_skull.png" id="21_rjmfi"]
@@ -287,8 +287,7 @@ size_flags_vertical = 8
 texture_normal = ExtResource("3_xalbe")
 script = ExtResource("22_ireyf")
 
-[node name="WonGameScreen" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_display")]
-visible = false
+[node name="FullScreenText" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_display")]
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -297,7 +296,7 @@ grow_vertical = 2
 script = ExtResource("19_nf78q")
 text_display = NodePath("Label")
 
-[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/WonGameScreen" unique_id=284468066]
+[node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/FullScreenText" unique_id=284468066]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -306,7 +305,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36862746, 0.2509804, 0.4117647, 1)
 
-[node name="Label" type="Label" parent="MainGame/WindowBorder/Game/WonGameScreen" unique_id=908083782]
+[node name="Label" type="Label" parent="MainGame/WindowBorder/Game/FullScreenText" unique_id=908083782]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
