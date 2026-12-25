@@ -19,10 +19,6 @@ boss battle
 boss -> text full screen -> hourglass skill tree scene, click, 
 
 
-text full screen, slot in the scrolling text
-- have it be a component with @export variables for the top part, including an @export:RichTextLabel for the label to control. prepacked scene i can just add under any label 
-- have the current message thing have a more permanent place, probably a uiboxminimal at the bottom of the screen that pops up with the text, no scrolling?
-
 swap all random node2d's to just nodes, to describe that they don't exist in space
 
 

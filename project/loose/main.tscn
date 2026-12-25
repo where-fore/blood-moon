@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://0o0t55ccpsu" path="res://systems/game logic/game_flow_manager.gd" id="30_1j0u7"]
 [ext_resource type="Script" uid="uid://6jgkwbsqcufi" path="res://systems/ui interpreter/ui_manager.gd" id="30_ireyf"]
 [ext_resource type="Script" uid="uid://bf00yq7px8vo4" path="res://systems/ui interpreter/supply_UI_manager.gd" id="31_ireyf"]
+[ext_resource type="Script" uid="uid://lxf244iervoe" path="res://loose/notifications.gd" id="32_fsw8n"]
 [ext_resource type="PackedScene" uid="uid://bwqh4jygktnqu" path="res://systems/supply system/supply_tracker.tscn" id="32_rjmfi"]
 [ext_resource type="PackedScene" uid="uid://om23sjur3cbc" path="res://loose/combatants/end_boss.tscn" id="34_3mydj"]
 [ext_resource type="Material" uid="uid://db4ka5skbpxq4" path="res://loose/crt filter/crt_major.tres" id="35_80hqw"]
@@ -335,6 +336,45 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("27_q5k8v")
 skill_tree_base_scene = ExtResource("28_h0uu6")
+
+[node name="Notifications" type="Control" parent="MainGame/WindowBorder/Game" unique_id=990602062 node_paths=PackedStringArray("text_scroller")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("32_fsw8n")
+text_scroller = NodePath("UIBoxMinimal/RichTextLabel/TextScroll")
+
+[node name="UIBoxMinimal" parent="MainGame/WindowBorder/Game/Notifications" unique_id=281275063 instance=ExtResource("8_xalbe")]
+custom_minimum_size = Vector2(200, 35)
+custom_maximum_size = Vector2(520, 35)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = -35.0
+offset_right = 260.0
+grow_vertical = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainGame/WindowBorder/Game/Notifications/UIBoxMinimal" unique_id=413080233]
+layout_mode = 2
+text = "Placeholder notification text for a nice little display"
+scroll_following = true
+scroll_following_visible_characters = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextScroll" type="Node" parent="MainGame/WindowBorder/Game/Notifications/UIBoxMinimal/RichTextLabel" unique_id=447088812 node_paths=PackedStringArray("label_to_scroll")]
+script = ExtResource("36_h0uu6")
+label_to_scroll = NodePath("..")
+delay_before_fading = 3.0
+fade_duration = 0.5
+metadata/_custom_type_script = "uid://r2elol7ll63j"
 
 [node name="CRTEffect" type="ColorRect" parent="MainGame" unique_id=1265540490]
 material = ExtResource("35_80hqw")

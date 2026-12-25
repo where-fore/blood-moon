@@ -12,6 +12,8 @@ class_name TextScroll
 var current_text_uncovering_tween:Tween
 var current_visibility_tween:Tween
 
+signal ready_to_hide
+
 func refresh_with_new_text(new_text:String) -> void:
 	label_to_scroll.text = new_text
 	await _scroll_text()
@@ -40,13 +42,16 @@ func _scroll_text() -> void:
 	
 	if fades_away:
 		await get_tree().create_timer(delay_before_fading).timeout
-		_fade_text()
+		await _fade_text()
+	
+	ready_to_hide.emit()
 
 func _fade_text() -> void:
 	current_visibility_tween = create_tween()
 	current_visibility_tween.set_trans(Tween.TRANS_QUINT)
 	current_visibility_tween.set_ease(Tween.EASE_IN)
 	current_visibility_tween.tween_property(label_to_scroll, "modulate", Color(0,0,0,0), fade_duration)
+	await current_visibility_tween.finished
 
 func _stop_text_fade() -> void:
 	if current_visibility_tween:
