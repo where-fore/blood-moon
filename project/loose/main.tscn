@@ -287,14 +287,15 @@ size_flags_vertical = 8
 texture_normal = ExtResource("3_xalbe")
 script = ExtResource("22_ireyf")
 
-[node name="FullScreenText" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_display")]
+[node name="FullScreenText" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1664399799 node_paths=PackedStringArray("text_scroller")]
+visible = false
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("19_nf78q")
-text_display = NodePath("Label")
+text_scroller = NodePath("RichTextLabel/TextScroll")
 
 [node name="ColorRect" type="ColorRect" parent="MainGame/WindowBorder/Game/FullScreenText" unique_id=284468066]
 layout_mode = 1
@@ -305,7 +306,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36862746, 0.2509804, 0.4117647, 1)
 
-[node name="Label" type="Label" parent="MainGame/WindowBorder/Game/FullScreenText" unique_id=908083782]
+[node name="RichTextLabel" type="RichTextLabel" parent="MainGame/WindowBorder/Game/FullScreenText" unique_id=1569672455]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -318,6 +319,11 @@ You have triumphed for the good of all."
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TextScroll" type="Node" parent="MainGame/WindowBorder/Game/FullScreenText/RichTextLabel" unique_id=1311181203 node_paths=PackedStringArray("label_to_scroll")]
+script = ExtResource("36_h0uu6")
+label_to_scroll = NodePath("..")
+metadata/_custom_type_script = "uid://r2elol7ll63j"
+
 [node name="SkillTree" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1789585113]
 visible = false
 layout_mode = 1
@@ -329,26 +335,6 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("27_q5k8v")
 skill_tree_base_scene = ExtResource("28_h0uu6")
-
-[node name="OverlaidText" type="Panel" parent="MainGame/WindowBorder" unique_id=1676341060]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-mouse_filter = 2
-script = ExtResource("36_h0uu6")
-metadata/_edit_lock_ = true
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainGame/WindowBorder/OverlaidText" unique_id=1112511668]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 20
-horizontal_alignment = 1
-metadata/_edit_lock_ = true
 
 [node name="CRTEffect" type="ColorRect" parent="MainGame" unique_id=1265540490]
 material = ExtResource("35_80hqw")

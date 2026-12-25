@@ -18,6 +18,8 @@ func _unhandled_input(event:InputEvent) -> void:
 			BasicEvents.supply_add.emit(supply_on_2_key, 50)
 		if key_event.keycode == KEY_3:
 			BasicEvents.supply_add.emit(supply_on_3_key, 50)
+		if key_event.keycode == KEY_5:
+			BasicEvents.won_game.emit()
 
 func change_time_speed(amount:float) -> void:
 	GlobalSettings.combat_time_scale += amount

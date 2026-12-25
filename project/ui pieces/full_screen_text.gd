@@ -1,6 +1,6 @@
 extends Control
 
-@export var text_display:Label
+@export var text_scroller:TextScroll
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,11 +11,11 @@ func won_game() -> void:
 	var text_blurb:String = "Victory!\n\nYou have triumphed for the good of all."
 	text_blurb += str("\n\n\nFoes were vanquished on: " + TimeOfDay.get_time_display())
 	
-	basic_screen(text_blurb)
+	await basic_screen(text_blurb)
 
 func basic_screen(text_to_set:String) -> void:
-	populate_text(text_to_set)
 	show_screen()
+	await populate_text(text_to_set)
 
 func show_screen() -> void:
 	var tween:Tween = create_tween()
@@ -30,4 +30,4 @@ func hide_screen() -> void:
 	modulate = Color(0,0,0,0)
 
 func populate_text(text:String) -> void:
-	text_display.text = text
+	await text_scroller.refresh_with_new_text(text)
