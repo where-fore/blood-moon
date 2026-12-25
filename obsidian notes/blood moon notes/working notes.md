@@ -1,5 +1,5 @@
 
-boss battle
+boss battle & skill tree
 
 - doesn't look cool yet
 	- ~~probably make some ui_combatant_large with bigger icons or something~~
@@ -10,13 +10,16 @@ boss battle
 		- ~~disable that~~
 		- ~~tie to a time limit? a button on ui for now?~~
 			- ~~"challenge progenitor" button somewhere? costs 10 skulls?~~
-	- dying doesn't lead to skill tree afterwards, just a debug "died for real" message
+	- ~~dying doesn't lead to skill tree afterwards, just a debug "died for real" message
 	- winning doesn't lead to a win game screen
-	- skill tree doesn't do anything or lead back into restarted game
+		- combatants need a script-on-death feature. boss should have a script to emit GameflowEvents.player_beat_final_boss
+	- skill tree doesn't do anything or ~~lead back into restarted game~~
 		- game doesn't restart
+			- probably reset the Town node? not actually sure on how to handle this...
+		- skill tree buttons function but aren't hooked up to anything
 
 
-boss -> text full screen -> hourglass skill tree scene, click, 
+text scroll, clicking should advance 20 characters or something. important for game ofc but definitely for testing
 
 
 swap all random node2d's to just nodes, to describe that they don't exist in space

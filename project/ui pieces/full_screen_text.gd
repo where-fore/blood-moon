@@ -1,4 +1,5 @@
 extends Control
+class_name FullScreenText
 
 @export var text_scroller:TextScroll
 
@@ -10,6 +11,21 @@ func _ready() -> void:
 func won_game() -> void:
 	var text_blurb:String = "Victory!\n\nYou have triumphed for the good of all."
 	text_blurb += str("\n\n\nFoes were vanquished on: " + TimeOfDay.get_time_display())
+	
+	await basic_screen(text_blurb)
+
+func died_in_combat() -> void:
+	var text_blurb:String = "
+	Your body has broken.
+	\n\n
+	The prophecies ring true and all will return to blood and bones.
+	\n\n\n\n
+	As your spirit frees from your shattered ribs, your hourglass pendant spins to new life...
+	\n\n
+	You watch down at your empty body, and in a blink see yourself as you were a week prior, full of health and hope.
+	\n
+	You breathe in fresh air once more, ready for the challenge ahead.
+	"
 	
 	await basic_screen(text_blurb)
 

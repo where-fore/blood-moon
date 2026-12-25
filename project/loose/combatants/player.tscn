@@ -9,3 +9,4 @@ starting_max_health = 200
 starting_attack = 20
 base_attack_speed = 1.0
 portrait = ExtResource("2_q8te4")
+gives_rewards = false

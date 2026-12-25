@@ -8,6 +8,7 @@ class_name Combatant
 @export var base_attack_speed_multiplier:int
 @export var portrait:Texture
 @export_category("Enemy Logic")
+@export var gives_rewards:bool = true
 @export var rewards:Dictionary[Supply, int]
 @export var tags:Array[Tags.Names]
 
@@ -64,8 +65,11 @@ func increment_turn_timer(delta:float) -> void:
 func take_damage(amount:int) -> void:
 	current_sustained_damage += amount
 	if current_sustained_damage >= current_max_health:
-		died.emit(self)
-		current_sustained_damage = 0
+		die()
+
+func die() -> void:
+	died.emit(self)
+	current_sustained_damage = 0
 
 func take_turn() -> void:
 	if not current_target:
@@ -116,6 +120,9 @@ func send_ui_update() -> void:
 	UiEvents.combatant_ui_update.emit(self)
 
 func get_reward_for_defeat() -> void:
+	if not gives_rewards:
+		return
+	
 	if not rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
 	for reward_supply:Supply in rewards:
 		if not rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)

@@ -9,4 +9,5 @@ starting_max_health = 8000
 starting_attack = 250
 base_attack_speed = 2.0
 portrait = ExtResource("2_uyx3s")
+gives_rewards = false
 tags = Array[int]([0])

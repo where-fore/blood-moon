@@ -55,7 +55,7 @@ func end_combat(dead_combatant:Combatant) -> void:
 	
 	if dead_combatant.controlled_by_player:
 		if in_a_lethal_fight:
-			print_debug("died for real")
+			GameflowEvents.player_died_in_lethal_combat.emit()
 		else:
 			pass
 	else:

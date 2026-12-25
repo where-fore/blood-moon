@@ -1,4 +1,10 @@
 
+# big problems
+- sometimes text just fades away way too fast. seems to be related to other text fading, and signals getting crossed? haven't been able to recreate intentionally but has happened multiple times. for example, changing time_scale (sends a notification to the toast window at the bottom, which fades) while the death text scroll happens - the death text scroll fades away like one line in, very bad.
+
+# smaller problems
+
+
 -  ui stretch with overfilled containers
 	if you just add containers, and then overfill them, it stretches the entire game ui.
 

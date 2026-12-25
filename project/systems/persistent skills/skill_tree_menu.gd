@@ -1,4 +1,5 @@
 extends Panel
+class_name SkillTreeMenu
 
 @export var backdrop:TextureRect
 var backdrop_final_colour:Color
@@ -6,14 +7,14 @@ var backdrop_final_colour:Color
 @export var continue_button_parent:Control
 @export var continue_button:TextureButton
 
+signal continue_button_pressed
+
 func _ready() -> void:
 	backdrop_final_colour = backdrop.modulate
 	full_colour_backdrop()
 	
 	hide_rows()
 	hide_continue_button()
-	
-	await fade_in()
 
 func fade_in() -> void:
 	var rows_to_fade_in:int = skill_row_array.size()
@@ -48,4 +49,5 @@ func full_colour_backdrop() -> void:
 	backdrop.modulate = Color(1,1,1,1)
 
 func _on_continue_button_pressed() -> void:
-	print_debug("test")
+	continue_button_pressed.emit()
+	print_debug("should return to main game here")

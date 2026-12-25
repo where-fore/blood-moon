@@ -5,4 +5,7 @@ signal start_new_combat
 signal clean_up_old_combat
 signal prepare_boss_battle
 signal begin_boss_battle
+signal player_died_in_lethal_combat
+signal player_done_with_prestige_tree
+signal player_beat_final_boss
 @warning_ignore_restore("unused_signal")

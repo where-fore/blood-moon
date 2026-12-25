@@ -338,6 +338,7 @@ script = ExtResource("27_q5k8v")
 skill_tree_base_scene = ExtResource("28_h0uu6")
 
 [node name="Notifications" type="Control" parent="MainGame/WindowBorder/Game" unique_id=990602062 node_paths=PackedStringArray("text_scroller")]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -408,9 +409,11 @@ supply_on_1_key = ExtResource("37_w1snj")
 supply_on_2_key = ExtResource("38_1fc2u")
 supply_on_3_key = ExtResource("39_4jf3o")
 
-[node name="GameFlowManager" type="Node2D" parent="." unique_id=435619535]
+[node name="GameFlowManager" type="Node2D" parent="." unique_id=435619535 node_paths=PackedStringArray("full_screen_text", "skill_tree_parent")]
 position = Vector2(154, 45)
 script = ExtResource("30_1j0u7")
+full_screen_text = NodePath("../MainGame/WindowBorder/Game/FullScreenText")
+skill_tree_parent = NodePath("../MainGame/WindowBorder/Game/SkillTree")
 
 [connection signal="pressed" from="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
 [connection signal="pressed" from="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" to="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" method="on_pressed"]
