@@ -19,9 +19,6 @@ boss battle & skill tree
 		- skill tree buttons function but aren't hooked up to anything
 
 
-text scroll, clicking should advance 20 characters or something. important for game ofc but definitely for testing
-
-
 
 
 unlocking enemies should probably be an order, nastier->legendary->progenitor, not just kinda randomly becoming available? but i do like the idea of knowing what you're working towards... at least i should code a system to support chained unlocks because i will probably want that at some point

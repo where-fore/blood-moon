@@ -323,6 +323,7 @@ vertical_alignment = 1
 [node name="TextScroll" type="Node" parent="MainGame/WindowBorder/Game/FullScreenText/RichTextLabel" unique_id=1311181203 node_paths=PackedStringArray("label_to_scroll")]
 script = ExtResource("36_h0uu6")
 label_to_scroll = NodePath("..")
+fade_duration = 6.0
 metadata/_custom_type_script = "uid://r2elol7ll63j"
 
 [node name="SkillTree" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1789585113]
@@ -373,8 +374,7 @@ vertical_alignment = 1
 [node name="TextScroll" type="Node" parent="MainGame/WindowBorder/Game/Notifications/UIBoxMinimal/RichTextLabel" unique_id=447088812 node_paths=PackedStringArray("label_to_scroll")]
 script = ExtResource("36_h0uu6")
 label_to_scroll = NodePath("..")
-delay_before_fading = 3.0
-fade_duration = 0.5
+fade_duration = 2.0
 metadata/_custom_type_script = "uid://r2elol7ll63j"
 
 [node name="CRTEffect" type="ColorRect" parent="MainGame" unique_id=1265540490]
