@@ -56,7 +56,7 @@ func activate_unlock() -> void:
 
 func check_if_available() -> void:
 	if uses_custom_availability_script:
-		_availability_checker = instantiate_script(custom_availability_script)
+		_availability_checker = Toolbox.run_custom_script(custom_availability_script)
 		_availability_checker.setup_signals()
 		_availability_checker.available_now.connect(send_availability_signal)
 	
@@ -66,18 +66,10 @@ func send_availability_signal() -> void:
 	avail_to_player.emit()
 
 func run_custom_script() -> void:
-	var instance:UnlockScript = instantiate_script(custom_activation_script)
+	var instance:UnlockScript = Toolbox.run_custom_script(custom_activation_script)
 	instance.activate()
 	#note it doesn't stick around after this, it fires and deletes
 	#can save to a variable like availability_checker if wanted
-
-func instantiate_script(script:GDScript) -> Variant:
-	if not script:
-		return
-	if not script.can_instantiate():
-		return
-
-	return script.new()
 
 func increase_cost() -> void:
 	if not check_initialized_values():
@@ -112,7 +104,7 @@ func get_cost_tooltip_text() -> String:
 	return text_to_send
 
 func get_custom_script_tooltip() -> String:
-	var instance:UnlockScript = instantiate_script(custom_activation_script)
+	var instance:UnlockScript = Toolbox.run_custom_script(custom_activation_script)
 	if not instance:
 		return ""
 	else:

@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/combat/combatant.gd" id="1_16bp7"]
 [ext_resource type="Texture2D" uid="uid://jqbowxyedws5" path="res://sprites/enemy_shattered.png" id="2_uyx3s"]
+[ext_resource type="Script" uid="uid://bx3g3g60xucwx" path="res://loose/combatants/end_boss_reward.gd" id="3_gij37"]
 
 [node name="Enemy" type="Node2D" unique_id=677038345]
 script = ExtResource("1_16bp7")
-starting_max_health = 8000
+starting_max_health = 1
 starting_attack = 250
 base_attack_speed = 2.0
 portrait = ExtResource("2_uyx3s")
-gives_rewards = false
 tags = Array[int]([0])
+gives_basic_rewards = false
+gives_scripted_reward = true
+reward_script = ExtResource("3_gij37")

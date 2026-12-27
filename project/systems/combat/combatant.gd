@@ -7,10 +7,13 @@ class_name Combatant
 @export var base_attack_speed:float
 @export var base_attack_speed_multiplier:int
 @export var portrait:Texture
-@export_category("Enemy Logic")
-@export var gives_rewards:bool = true
-@export var rewards:Dictionary[Supply, int]
 @export var tags:Array[Tags.Names]
+@export_category("Reward Logic")
+@export var gives_basic_rewards:bool = true
+@export var rewards:Dictionary[Supply, int]
+@export_category("Scripted Reward Logic")
+@export var gives_scripted_reward:bool = false
+@export var reward_script:GDScript
 
 signal died(combatant:Combatant)
 
@@ -120,11 +123,20 @@ func send_ui_update() -> void:
 	UiEvents.combatant_ui_update.emit(self)
 
 func get_reward_for_defeat() -> void:
-	if not gives_rewards:
-		return
+	if not gives_basic_rewards:
+		if rewards: push_error("was told not to give a reward, but was supplied a reward to give? perhaps a mistake? on: ", name)
 	
-	if not rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
-	for reward_supply:Supply in rewards:
-		if not rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
+	
+	if gives_basic_rewards:
+		if not rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
 		
-		BasicEvents.supply_add.emit(reward_supply, rewards[reward_supply])
+		for reward_supply:Supply in rewards:
+			if not rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
+			
+			BasicEvents.supply_add.emit(reward_supply, rewards[reward_supply])
+
+	if gives_scripted_reward:
+		if not reward_script: push_error("was told to give a scripted reward, but was not supplied a script. on: ", name)
+		
+		var instance:RewardScript = Toolbox.run_custom_script(reward_script)
+		instance.activate()
