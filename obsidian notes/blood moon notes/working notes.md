@@ -1,25 +1,19 @@
 
-boss battle & skill tree
+- game doesn't restart
+	- probably reset the Town node? not actually sure on how to handle this...
 
-- doesn't look cool yet
-	- ~~probably make some ui_combatant_large with bigger icons or something~~
-	- some decoration or animation for the blank screen would be cool, stars twinkling or rain falling or whatever
-		- probably polish creep but it would be a fun touch
-- doesn't flow in game yet
-	- ~~currently "5" debug key~~
-		- ~~disable that~~
-		- ~~tie to a time limit? a button on ui for now?~~
-			- ~~"challenge progenitor" button somewhere? costs 10 skulls?~~
-	- ~~dying doesn't lead to skill tree afterwards, just a debug "died for real" message
-	- winning doesn't lead to a win game screen
-		- combatants need a script-on-death feature. boss should have a script to emit GameflowEvents.player_beat_final_boss
-	- skill tree doesn't do anything
-		- skill tree buttons function but aren't hooked up to anything
-	- game doesn't restart
-		- probably reset the Town node? not actually sure on how to handle this...
+- skill tree doesn't do anything
+	- skill tree buttons function but aren't hooked up to anything
 
 
 
+
+
+
+
+
+have some testing commands: when im testing boss defeat logic, i've been setting boss hp to 1 in the actual data. this means i've currently committed a version of the game where the boss has 1 hp, so if i forgot to reset that and actually try to play i'll have a bug. i'd rather have a basic console command (q to set current enemy hp to 1) that not only i can reuse, but also doesn't interfere with regular gameplay. can eventually hide these behind a console or menu setting
+- they should print "DEBUG: set enemy hp to 1" in the notifications or just top right or something
 
 
 unlocking enemies should probably be an order, nastier->legendary->progenitor, not just kinda randomly becoming available? but i do like the idea of knowing what you're working towards... at least i should code a system to support chained unlocks because i will probably want that at some point
@@ -30,9 +24,14 @@ unlocking enemies should probably be an order, nastier->legendary->progenitor, n
 
 
 enemy ui hp resets before death animation plays
+- maybe listen for a ui_event signal to change the text?
+
+
 
 the boss ui combatant is death animating like the regular enemy one, and if you swap during it you can see the death animation
 - can have a transition delay or whatever but this thing should not be animating
+- this is because the ui combatant is always there listening, maybe there should be some sort of ui_active flag? or maybe it shouldn't exist until the screen is swapped to?
+	- well i like the screen existing, preloading and all is seamless
 
 
 
@@ -46,7 +45,7 @@ get the new visuals in
 - ~~skill tree menu~~
 - time passing, probably a moon (phases? more blood like?)
 	- ramping weather effects would be cool but polish
-- a big enemy would be cool, full screen size not just a lil icon
+- ~~a big enemy would be cool, full screen size not just a lil icon~~~
 
 
 
@@ -69,7 +68,7 @@ not sure on final boss uncertainty. i think i want the fights long, but then you
 
 
 
-combat manger combatant_base_scene really should be a combatantData resource that's hardcoded, and a combat_base_scene that is a blank slate to apply data to
+combat manger combatant_base_scene really should be a combatantData resource that's hardcoded, and a combat_base_scene that is a blank slate to apply data to. having saved .tscn's is just a terrible practice, i could change so many things on that .tscn that would mess with a million things invisibly
 
 
 new enemy feature:

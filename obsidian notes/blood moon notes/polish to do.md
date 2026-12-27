@@ -45,9 +45,8 @@ is probably not good formatting. i should have a send_basic_message() function, 
 	- a code check to make the minimum size it's current size, before clearing?
 - the 9 patch should probably be drawn at like 20x20 not 16x16, cause they usually used with a 2px inner border
 - the big choices should be their own part of a window probably, currently it's one window with three buttons, would rather three windows stacked
-- the 9 patch borders are black, the purple part isn't the final edging. i kinda like it, it gives a bit of a border.. wonder if that should be a 1px purple though? does it look weird? maybe it should be the same size as the border between the lines and the corner pieces?
-![[Pasted image 20261118110221.png]]
-looks great here, but could be a problem later when i'm not expecting it?
+- currently the main game window simply clips content that would overlay it, it would be good if there's some way to make a maximum? so anything overflowing knows to shorten up?
+	- i can set custom maximum sizes of course, but that doesn't solve positional problems. something half the size of the screen placed at 3/4 gets cut off by 1/4
 
 ## nice tooltip
 https://docs.godotengine.org/en/stable/classes/class_control.html#class-control-private-method-make-custom-tooltip

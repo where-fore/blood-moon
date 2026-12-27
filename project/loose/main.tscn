@@ -53,6 +53,7 @@
 metadata/_edit_lock_ = true
 
 [node name="Game" type="Control" parent="MainGame/WindowBorder" unique_id=445792644]
+clip_contents = true
 layout_mode = 2
 
 [node name="Town" type="Control" parent="MainGame/WindowBorder/Game" unique_id=1675164465]

@@ -6,7 +6,7 @@
 
 [node name="Enemy" type="Node2D" unique_id=677038345]
 script = ExtResource("1_16bp7")
-starting_max_health = 1
+starting_max_health = 8000
 starting_attack = 250
 base_attack_speed = 2.0
 portrait = ExtResource("2_uyx3s")
