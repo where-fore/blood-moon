@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://om23sjur3cbc"]
 
-[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_16bp7"]
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/combat/combatant.gd" id="1_16bp7"]
 [ext_resource type="Texture2D" uid="uid://jqbowxyedws5" path="res://sprites/enemy_shattered.png" id="2_uyx3s"]
 
 [node name="Enemy" type="Node2D" unique_id=677038345]

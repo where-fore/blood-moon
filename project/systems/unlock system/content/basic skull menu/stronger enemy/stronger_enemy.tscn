@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdy3flhl0t5r"]
 
-[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_keiop"]
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/combat/combatant.gd" id="1_keiop"]
 [ext_resource type="Texture2D" uid="uid://bpfb73ksmjydb" path="res://sprites/enemy_berserker.png" id="2_keiop"]
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="3_1xyrw"]
 [ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="3_fjbc2"]

@@ -13,10 +13,11 @@ boss battle & skill tree
 	- ~~dying doesn't lead to skill tree afterwards, just a debug "died for real" message
 	- winning doesn't lead to a win game screen
 		- combatants need a script-on-death feature. boss should have a script to emit GameflowEvents.player_beat_final_boss
-	- skill tree doesn't do anything or ~~lead back into restarted game~~
-		- game doesn't restart
-			- probably reset the Town node? not actually sure on how to handle this...
+	- skill tree doesn't do anything
 		- skill tree buttons function but aren't hooked up to anything
+	- game doesn't restart
+		- probably reset the Town node? not actually sure on how to handle this...
+
 
 
 

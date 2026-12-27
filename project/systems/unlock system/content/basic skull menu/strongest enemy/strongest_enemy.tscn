@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhqh1kpjc0cxd"]
 
-[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/game logic/combatant.gd" id="1_rt8hk"]
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/combat/combatant.gd" id="1_rt8hk"]
 [ext_resource type="Texture2D" uid="uid://bvc5364as44d7" path="res://sprites/magic_cultist.png" id="2_tw41e"]
 [ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="3_uqdr7"]
 [ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="4_3nesm"]
