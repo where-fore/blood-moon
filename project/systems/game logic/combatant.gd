@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 class_name Combatant
 
 @export_category("Base Logic")

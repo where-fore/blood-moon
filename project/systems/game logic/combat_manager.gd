@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 @export var player_combatant_base_scene:PackedScene
 @export var enemy_combatant_base_scene:PackedScene

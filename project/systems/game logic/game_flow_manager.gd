@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 @export var full_screen_text:FullScreenText
 @export var skill_tree_parent:SkillTreeParent

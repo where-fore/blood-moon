@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 @export var player_combatants:Array[UICombatant]
 @export var enemy_combatants:Array[UICombatant]

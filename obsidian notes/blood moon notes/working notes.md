@@ -22,8 +22,6 @@ boss battle & skill tree
 text scroll, clicking should advance 20 characters or something. important for game ofc but definitely for testing
 
 
-swap all random node2d's to just nodes, to describe that they don't exist in space
-
 
 
 unlocking enemies should probably be an order, nastier->legendary->progenitor, not just kinda randomly becoming available? but i do like the idea of knowing what you're working towards... at least i should code a system to support chained unlocks because i will probably want that at some point

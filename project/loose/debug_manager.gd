@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 @export var supply_on_1_key:Supply
 @export var supply_on_2_key:Supply
