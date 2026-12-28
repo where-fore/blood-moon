@@ -1,19 +1,7 @@
 extends Node
 class_name Combatant
 
-@export_category("Base Logic")
-@export var starting_max_health:int
-@export var starting_attack:int
-@export var base_attack_speed:float
-@export var base_attack_speed_multiplier:int
-@export var portrait:Texture
-@export var tags:Array[Tags.Names]
-@export_category("Reward Logic")
-@export var gives_basic_rewards:bool = true
-@export var rewards:Dictionary[Supply, int]
-@export_category("Scripted Reward Logic")
-@export var gives_scripted_reward:bool = false
-@export var reward_script:GDScript
+var combatant_data:CombatantData
 
 signal died(combatant:Combatant)
 
@@ -45,10 +33,12 @@ var elapsed_turn_timer:float = 0:
 		elapsed_turn_timer = value
 		send_ui_update()
 
-func _ready() -> void:
-	if not starting_max_health: push_error("starting_max_health not initialized on: ", name)
-	if not starting_attack: push_error("starting_attack not initialized on: ", name)
-	if not base_attack_speed: push_error("starting_turn_cooldown not initialized on: ", name)
+func setup(data_to_set:CombatantData) -> void:
+	combatant_data = data_to_set
+	
+	if not combatant_data.starting_max_health: push_error("starting_max_health not initialized on: ", name)
+	if not combatant_data.starting_attack: push_error("starting_attack not initialized on: ", name)
+	if not combatant_data.base_attack_speed: push_error("starting_turn_cooldown not initialized on: ", name)
 	recalculate_stats()
 
 func _process(delta: float) -> void:
@@ -83,7 +73,7 @@ func take_turn() -> void:
 func calculate_damage_to_deal() -> int:
 	var damage_to_return:int = current_attack
 	
-	if current_target.tags.has(Tags.Names.SKELETON):
+	if current_target.combatant_data.tags.has(Tags.Names.SKELETON):
 		@warning_ignore("narrowing_conversion")
 		damage_to_return *= GlobalEffects.damage_to_skeletons
 	
@@ -102,10 +92,10 @@ func upgrade_over_time() -> void:
 	current_attack_speed_multiplier += randi_range(1,2) * multiplier
 
 func recalculate_stats() -> void:
-	current_max_health = starting_max_health
-	current_attack = starting_attack
-	current_base_attack_speed = base_attack_speed
-	current_attack_speed_multiplier = base_attack_speed_multiplier
+	current_max_health = combatant_data.starting_max_health
+	current_attack = combatant_data.starting_attack
+	current_base_attack_speed = combatant_data.base_attack_speed
+	current_attack_speed_multiplier = combatant_data.base_attack_speed_multiplier
 	
 	if controlled_by_player: upgrade_stats_with_global_additive()
 	
@@ -123,20 +113,20 @@ func send_ui_update() -> void:
 	UiEvents.combatant_ui_update.emit(self)
 
 func get_reward_for_defeat() -> void:
-	if not gives_basic_rewards:
-		if rewards: push_error("was told not to give a reward, but was supplied a reward to give? perhaps a mistake? on: ", name)
+	if not combatant_data.gives_basic_rewards:
+		if combatant_data.rewards: push_error("was told not to give a reward, but was supplied a reward to give? perhaps a mistake? on: ", name)
 	
 	
-	if gives_basic_rewards:
-		if not rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
+	if combatant_data.gives_basic_rewards:
+		if not combatant_data.rewards: push_error("was told to give a reward for defeating, but was not supplied a suitable reward dictionary. on: ", name)
 		
-		for reward_supply:Supply in rewards:
-			if not rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
+		for reward_supply:Supply in combatant_data.rewards:
+			if not combatant_data.rewards[reward_supply]: push_error("was told to give a reward for defeating, but was not supplied a suitable value for that reward. on: ", name)
 			
-			BasicEvents.supply_add.emit(reward_supply, rewards[reward_supply])
+			BasicEvents.supply_add.emit(reward_supply, combatant_data.rewards[reward_supply])
 
-	if gives_scripted_reward:
-		if not reward_script: push_error("was told to give a scripted reward, but was not supplied a script. on: ", name)
+	if combatant_data.gives_scripted_reward:
+		if not combatant_data.reward_script: push_error("was told to give a scripted reward, but was not supplied a script. on: ", name)
 		
-		var instance:RewardScript = Toolbox.run_custom_script(reward_script)
+		var instance:RewardScript = Toolbox.run_custom_script(combatant_data.reward_script)
 		instance.activate()

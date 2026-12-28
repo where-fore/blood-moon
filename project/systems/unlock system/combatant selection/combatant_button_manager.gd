@@ -8,12 +8,12 @@ func _ready() -> void:
 	
 	BasicEvents.new_enemy_type.connect(accept_new_enemy)
 
-func accept_new_enemy(combatant_to_assign:PackedScene) -> void:
+func accept_new_enemy(combatant_to_assign:CombatantData) -> void:
 	if not my_buttons:
 		create_new_button(BalanceData.base_enemy)
 	create_new_button(combatant_to_assign)
 
-func create_new_button(combatant_to_assign:PackedScene) -> void:
+func create_new_button(combatant_to_assign:CombatantData) -> void:
 	var new_button:CombatantButton = combatant_button_base_scene.instantiate()
 	add_child(new_button)
 	new_button.my_combatant = combatant_to_assign

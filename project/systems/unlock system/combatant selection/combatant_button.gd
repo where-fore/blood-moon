@@ -2,7 +2,7 @@ extends TextureButton
 class_name CombatantButton
 
 @export var selection_border:TextureRect
-var my_combatant:PackedScene
+var my_combatant:CombatantData
 
 signal selected(button_selected:CombatantButton)
 

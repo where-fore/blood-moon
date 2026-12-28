@@ -12,8 +12,8 @@ signal ready_to_spawn_new_enemy
 signal supply_add(supply:Supply, change:int)
 signal supply_remove(supply:Supply, change:int)
 signal won_game
-signal new_enemy_type(new_enemy:PackedScene)
-signal new_enemy_chosen(new_enemy:PackedScene)
+signal new_enemy_type(new_enemy:CombatantData)
+signal new_enemy_chosen(new_enemy:CombatantData)
 signal time_step_passed
 signal interrupt_combat_button_pressed
 @warning_ignore_restore("unused_signal")

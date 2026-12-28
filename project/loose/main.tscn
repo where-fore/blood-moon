@@ -37,11 +37,10 @@
 [ext_resource type="Script" uid="uid://bf00yq7px8vo4" path="res://systems/ui interpreter/supply_UI_manager.gd" id="31_ireyf"]
 [ext_resource type="Script" uid="uid://lxf244iervoe" path="res://loose/notifications.gd" id="32_fsw8n"]
 [ext_resource type="PackedScene" uid="uid://bwqh4jygktnqu" path="res://systems/supply system/supply_tracker.tscn" id="32_rjmfi"]
-[ext_resource type="PackedScene" uid="uid://om23sjur3cbc" path="res://loose/combatants/end_boss.tscn" id="34_3mydj"]
 [ext_resource type="Material" uid="uid://db4ka5skbpxq4" path="res://loose/crt filter/crt_major.tres" id="35_80hqw"]
 [ext_resource type="Script" uid="uid://bx63smibeun4i" path="res://loose/debug_manager.gd" id="35_q5k8v"]
-[ext_resource type="PackedScene" uid="uid://cj3lkwi5lkv4j" path="res://loose/combatants/player.tscn" id="35_w1snj"]
 [ext_resource type="Script" uid="uid://r2elol7ll63j" path="res://ui pieces/scrolling_text.gd" id="36_h0uu6"]
+[ext_resource type="PackedScene" uid="uid://cj3lkwi5lkv4j" path="res://systems/combat/combatant_base.tscn" id="37_fsw8n"]
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="37_w1snj"]
 [ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="38_1fc2u"]
 [ext_resource type="Resource" uid="uid://c7kgekhmb45k5" path="res://systems/supply system/content/hearts.tres" id="39_4jf3o"]
@@ -409,8 +408,7 @@ metadata/_edit_lock_ = true
 
 [node name="CombatManager" type="Node" parent="." unique_id=505897798]
 script = ExtResource("12_0vix3")
-player_combatant_base_scene = ExtResource("35_w1snj")
-final_boss_combatant_base_scene = ExtResource("34_3mydj")
+combatant_base_scene = ExtResource("37_fsw8n")
 
 [node name="UIManager" type="Node" parent="." unique_id=995632658 node_paths=PackedStringArray("player_combatants", "enemy_combatants")]
 script = ExtResource("30_ireyf")

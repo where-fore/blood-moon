@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3 uid="uid://d1s764e35akn0"]
+
+[ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="1_be8np"]
+[ext_resource type="Texture2D" uid="uid://bpfb73ksmjydb" path="res://sprites/enemy_berserker.png" id="1_n1ebc"]
+[ext_resource type="Script" uid="uid://nb1iylv642rs" path="res://systems/combat/combatant_data.gd" id="2_022kf"]
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="3_5hvmn"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="4_7t651"]
+
+[resource]
+script = ExtResource("2_022kf")
+starting_max_health = 100
+starting_attack = 50
+base_attack_speed = 1.0
+portrait = ExtResource("1_n1ebc")
+rewards = Dictionary[ExtResource("1_be8np"), int]({
+ExtResource("3_5hvmn"): 2,
+ExtResource("4_7t651"): 20
+})
+metadata/_custom_type_script = "uid://nb1iylv642rs"

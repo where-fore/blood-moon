@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3 uid="uid://qt7ffeem3xx5"]
+
+[ext_resource type="Texture2D" uid="uid://dfay83r2c6v5v" path="res://sprites/enemy_skull.png" id="1_ixiff"]
+[ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="1_l0tbf"]
+[ext_resource type="Script" uid="uid://nb1iylv642rs" path="res://systems/combat/combatant_data.gd" id="2_52syv"]
+[ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="3_366r3"]
+[ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="4_7j78q"]
+
+[resource]
+script = ExtResource("2_52syv")
+name = "Skeleton"
+portrait = ExtResource("1_ixiff")
+starting_max_health = 35
+starting_attack = 20
+base_attack_speed = 1.5
+tags = Array[int]([0])
+rewards = Dictionary[ExtResource("1_l0tbf"), int]({
+ExtResource("3_366r3"): 5,
+ExtResource("4_7j78q"): 1
+})
+metadata/_custom_type_script = "uid://nb1iylv642rs"

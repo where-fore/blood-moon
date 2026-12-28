@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CombatantData" format=3 uid="uid://bj854smgcax1d"]
+
+[ext_resource type="Texture2D" uid="uid://jqbowxyedws5" path="res://sprites/enemy_shattered.png" id="1_k52r1"]
+[ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="1_xw2vo"]
+[ext_resource type="Script" uid="uid://bx3g3g60xucwx" path="res://loose/combatants/end_boss_reward.gd" id="2_dpgmb"]
+[ext_resource type="Script" uid="uid://nb1iylv642rs" path="res://systems/combat/combatant_data.gd" id="2_w1e7u"]
+
+[resource]
+script = ExtResource("2_w1e7u")
+name = "The Progenitor"
+portrait = ExtResource("1_k52r1")
+starting_max_health = 8000
+starting_attack = 250
+base_attack_speed = 2.0
+tags = Array[int]([0])
+gives_basic_rewards = false
+gives_scripted_reward = true
+reward_script = ExtResource("2_dpgmb")
+metadata/_custom_type_script = "uid://nb1iylv642rs"

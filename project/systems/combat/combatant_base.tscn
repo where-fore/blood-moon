@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cj3lkwi5lkv4j"]
+
+[ext_resource type="Script" uid="uid://dyeno2clhdjwo" path="res://systems/combat/combatant.gd" id="1_vsnkn"]
+
+[node name="Combatant" type="Node" unique_id=129793574]
+script = ExtResource("1_vsnkn")

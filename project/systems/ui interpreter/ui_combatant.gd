@@ -29,7 +29,7 @@ func update(combatant:Combatant) -> void:
 		health_label.text = str(combatant.current_max_health - combatant.current_sustained_damage)
 		attack_label.text = str(combatant.current_attack)
 		speed_label.text = str(snappedf(combatant.current_attack_speed, 0.01))
-		portrait.texture = combatant.portrait
+		portrait.texture = combatant.combatant_data.portrait
 		turn_timer.update()
 
 func death_animation(_combatant_who_died:Combatant) -> void:
