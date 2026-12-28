@@ -14,6 +14,7 @@ func _ready() -> void:
 	BasicEvents.ui_update.emit()
 	BasicEvents.start_combat.connect(start_combat)
 	BasicEvents.new_enemy_chosen.connect(queue_new_enemy_base)
+	GameflowEvents.interrupt_combat.connect(end_combat_from_interruption)
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
 	GameflowEvents.prepare_boss_battle.connect(begin_out_of_time_boss_battle)
 	
@@ -45,14 +46,19 @@ func create_combatant(combatant_base_scene:PackedScene) -> Combatant:
 	#should probably do some type checking in here or other validation?
 	var new_combatant:Combatant = combatant_base_scene.instantiate()
 	add_child(new_combatant)
-	new_combatant.died.connect(end_combat)
+	new_combatant.died.connect(end_combat_from_death)
 	return new_combatant
 
 func start_combat() -> void:
 	for combatant:Combatant in combatants:
 		combatant.active_in_combat = true
 
-func end_combat(dead_combatant:Combatant) -> void:
+func end_combat_from_interruption() -> void:
+	stop_combat()
+	if enemy_combatant: remove_combatant_from_memory(enemy_combatant)
+	reset_combatants()
+
+func end_combat_from_death(dead_combatant:Combatant) -> void:
 	stop_combat()
 	
 	if dead_combatant.controlled_by_player:
@@ -72,6 +78,7 @@ func remove_combatant_from_memory(combatant:Combatant) -> void:
 
 func queue_new_enemy_base(new_enemy_base_scene:PackedScene) -> void:
 	enemy_combatant_base_scene = new_enemy_base_scene
+	end_combat_from_interruption()
 
 func stop_combat() -> void:
 	for combatant:Combatant in combatants:

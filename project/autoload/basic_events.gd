@@ -15,4 +15,5 @@ signal won_game
 signal new_enemy_type(new_enemy:PackedScene)
 signal new_enemy_chosen(new_enemy:PackedScene)
 signal time_step_passed
+signal interrupt_combat_button_pressed
 @warning_ignore_restore("unused_signal")

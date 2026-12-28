@@ -28,3 +28,4 @@ func handle_button_selection(selected_button:CombatantButton) -> void:
 			if button == selected_button:
 				button.currently_selected = true
 				BasicEvents.new_enemy_chosen.emit(button.my_combatant)
+				BasicEvents.interrupt_combat_button_pressed.emit()

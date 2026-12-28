@@ -8,4 +8,5 @@ signal begin_boss_battle
 signal player_died_in_lethal_combat
 signal player_done_with_prestige_tree
 signal player_beat_final_boss
+signal interrupt_combat
 @warning_ignore_restore("unused_signal")
