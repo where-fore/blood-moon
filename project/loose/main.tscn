@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://biw0gqvgc6d85" path="res://ui pieces/foundational/button_submenu.tscn" id="4_xalbe"]
 [ext_resource type="PackedScene" uid="uid://bhb073mvlb6mj" path="res://ui pieces/foundational/ui_box_elaborate.tscn" id="6_yqr2s"]
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="8_xalbe"]
+[ext_resource type="PackedScene" uid="uid://ds0pjh2club58" path="res://systems/unlock system/combatant selection/combatant_button.tscn" id="10_ea6r7"]
+[ext_resource type="Script" uid="uid://duywuvq5x5lf7" path="res://systems/unlock system/combatant selection/combatant_button_manager.gd" id="10_nnvrc"]
 [ext_resource type="Script" uid="uid://clexac1mmhg6h" path="res://systems/combat/combat_manager.gd" id="12_0vix3"]
 [ext_resource type="Resource" uid="uid://de8bdrfpdsd7y" path="res://systems/unlock system/content/basic xp menu/basic_speed_boost.tres" id="13_g13l7"]
 [ext_resource type="Resource" uid="uid://npx5cjf4d7vm" path="res://systems/unlock system/content/basic xp menu/basic_health_boost.tres" id="14_npwt7"]
@@ -131,7 +133,24 @@ script = ExtResource("22_ireyf")
 [node name="Spacer4" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=361296694 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
+[node name="CombatantSelection" type="VBoxContainer" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=46591565]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("10_nnvrc")
+combatant_button_base_scene = ExtResource("10_ea6r7")
+
+[node name="NewCombatant" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/CombatantSelection" unique_id=477415738 instance=ExtResource("10_ea6r7")]
+layout_mode = 2
+
+[node name="NewCombatant2" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/CombatantSelection" unique_id=1480648506 instance=ExtResource("10_ea6r7")]
+layout_mode = 2
+
+[node name="Spacer5" parent="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer" unique_id=466240430 instance=ExtResource("2_wqdpu")]
+layout_mode = 2
+
 [node name="Training" parent="MainGame/WindowBorder/Game/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
+visible = false
 layout_mode = 1
 offset_left = -76.0
 offset_top = 27.0
@@ -160,6 +179,7 @@ unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), E
 activation_trigger_script = ExtResource("15_obmf6")
 
 [node name="Witchery" parent="MainGame/WindowBorder/Game/Town" unique_id=209935401 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
+visible = false
 layout_mode = 1
 offset_left = -76.0
 offset_top = 62.0
@@ -251,7 +271,7 @@ layout_mode = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate" unique_id=726124752]
 layout_mode = 2
 
-[node name="Spacer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/VBoxContainer" unique_id=466240430 instance=ExtResource("2_wqdpu")]
+[node name="Spacer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/VBoxContainer" unique_id=1492507407 instance=ExtResource("2_wqdpu")]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/VBoxContainer" unique_id=1631598742]

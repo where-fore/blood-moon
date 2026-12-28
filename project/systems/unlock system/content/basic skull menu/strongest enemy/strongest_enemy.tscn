@@ -8,12 +8,12 @@
 
 [node name="Enemy" type="Node2D" unique_id=677038345]
 script = ExtResource("1_rt8hk")
-starting_max_health = 400
-starting_attack = 400
+starting_max_health = 700
+starting_attack = 250
 base_attack_speed = 3.0
 portrait = ExtResource("2_tw41e")
+tags = Array[int]([0])
 rewards = Dictionary[ExtResource("3_uqdr7"), int]({
 ExtResource("4_3nesm"): 3,
 ExtResource("5_b4cic"): 50
 })
-tags = Array[int]([0])

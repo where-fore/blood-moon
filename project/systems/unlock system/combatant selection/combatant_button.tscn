@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ds0pjh2club58"]
+
+[ext_resource type="Texture2D" uid="uid://bfn37k0tfdrtx" path="res://sprites/question.png" id="1_6dxrs"]
+[ext_resource type="Script" uid="uid://brc3l6q4pg8wm" path="res://systems/unlock system/combatant selection/combatant_button.gd" id="2_cxys7"]
+[ext_resource type="Texture2D" uid="uid://dqtgob8hvbt3i" path="res://sprites/box_inner.png" id="3_dq2jy"]
+
+[node name="NewCombatant" type="TextureButton" unique_id=477415738 node_paths=PackedStringArray("selection_border")]
+texture_normal = ExtResource("1_6dxrs")
+script = ExtResource("2_cxys7")
+selection_border = NodePath("SelectionBorder")
+
+[node name="SelectionBorder" type="TextureRect" parent="." unique_id=1846378525]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_dq2jy")
+expand_mode = 3
+stretch_mode = 5
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

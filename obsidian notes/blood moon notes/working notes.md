@@ -1,4 +1,22 @@
 
+- currently i send a new enemy combatant straight to the combat manager
+	- instead i want to send it to the combatant button holder, who then creates a new button with the blueprint of the combatant
+- when that button is pressed, i want to send the blueprint to the combat manager as i have now
+	- and toggle the selection
+	- and detoggle the selection of all the other buttons
+		- ie parent listens for "toggled" signal and tells all children to untoggle (except the one who sent the signal)
+- i want placeholder buttons to exist and be cleared on ready()
+- 
+
+
+
+
+
+
+
+
+
+
 - game doesn't restart
 	- probably reset the Town node? not actually sure on how to handle this...
 
@@ -6,8 +24,8 @@
 	- skill tree buttons function but aren't hooked up to anything
 
 
-
-
+won game screen sometimes restarts text? may be related to the text finishing early bug...
+- would be nice if it had some sort of animation or easter egg or something cool
 
 
 
