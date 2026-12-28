@@ -8,10 +8,11 @@
 
 [resource]
 script = ExtResource("2_022kf")
+name = "Skeleton Berserker"
+portrait = ExtResource("1_n1ebc")
 starting_max_health = 100
 starting_attack = 50
 base_attack_speed = 1.0
-portrait = ExtResource("1_n1ebc")
 rewards = Dictionary[ExtResource("1_be8np"), int]({
 ExtResource("3_5hvmn"): 2,
 ExtResource("4_7t651"): 20
