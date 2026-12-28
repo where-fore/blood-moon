@@ -18,7 +18,7 @@ func _ready() -> void:
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
 	GameflowEvents.prepare_boss_battle.connect(begin_out_of_time_boss_battle)
 	
-	enemy_combatant_data = BalanceData.base_enemy
+	enemy_combatant_data = BalanceData.first_enemy_data
 	player_combatant_data = BalanceData.player_base_data
 	
 	call_deferred("prepare_combat")

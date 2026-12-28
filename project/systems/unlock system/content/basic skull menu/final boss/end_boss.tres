@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://jqbowxyedws5" path="res://sprites/enemy_shattered.png" id="1_k52r1"]
 [ext_resource type="Script" uid="uid://btdxrs1l48yy" path="res://systems/supply system/supply.gd" id="1_xw2vo"]
-[ext_resource type="Script" uid="uid://bx3g3g60xucwx" path="res://loose/combatants/end_boss_reward.gd" id="2_dpgmb"]
+[ext_resource type="Script" uid="uid://bx3g3g60xucwx" path="res://systems/unlock system/content/basic skull menu/final boss/end_boss_reward.gd" id="2_dpgmb"]
 [ext_resource type="Script" uid="uid://nb1iylv642rs" path="res://systems/combat/combatant_data.gd" id="2_w1e7u"]
 
 [resource]

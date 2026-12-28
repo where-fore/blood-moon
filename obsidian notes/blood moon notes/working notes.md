@@ -1,10 +1,5 @@
 
 
-update icon with combatant icon
-- instead of a packedscene, needs to be combatantdata class which i can read icon from
-
-
-
 
 
 

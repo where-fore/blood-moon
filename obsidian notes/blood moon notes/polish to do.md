@@ -71,3 +71,8 @@ scrolling text as a class + resource data instead of one script would be great, 
 - not sure how to add custom script listening if it's just @export characteristics
 - but it feels like this should be a node-like component that i tack onto labels i want to have scroll functionality
 - maybe just hook them into label's on_show or on_update? and the label itself determines how its text updates with a basic script? and the component just auto scrolls whenever it changes?
+## combatant selection
+- would be cool to preview stats
+	- maybe long hold tooltip, initial mouse over just gives name, holding for ~2s gives full preview
+	- can have that as a setting project-wide, either long hold or maybe shift/.modifier for more info
+## placeholder

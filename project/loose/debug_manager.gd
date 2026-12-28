@@ -13,11 +13,11 @@ func _unhandled_input(event:InputEvent) -> void:
 		if key_event.keycode == KEY_F2:
 			change_time_speed(0.5)
 		if key_event.keycode == KEY_1:
-			BasicEvents.supply_add.emit(supply_on_1_key, 50)
+			BasicEvents.supply_add.emit(supply_on_1_key, 200)
 		if key_event.keycode == KEY_2:
-			BasicEvents.supply_add.emit(supply_on_2_key, 50)
+			BasicEvents.supply_add.emit(supply_on_2_key, 200)
 		if key_event.keycode == KEY_3:
-			BasicEvents.supply_add.emit(supply_on_3_key, 50)
+			BasicEvents.supply_add.emit(supply_on_3_key, 200)
 		if key_event.keycode == KEY_5:
 			BasicEvents.won_game.emit()
 

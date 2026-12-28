@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func accept_new_enemy(combatant_to_assign:CombatantData) -> void:
 	if not my_buttons:
-		create_new_button(BalanceData.base_enemy)
+		create_new_button(BalanceData.first_enemy_data)
 	create_new_button(combatant_to_assign)
 
 func create_new_button(combatant_to_assign:CombatantData) -> void:
