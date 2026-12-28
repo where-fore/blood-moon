@@ -41,7 +41,6 @@
 [ext_resource type="Material" uid="uid://db4ka5skbpxq4" path="res://loose/crt filter/crt_major.tres" id="35_80hqw"]
 [ext_resource type="Script" uid="uid://bx63smibeun4i" path="res://loose/debug_manager.gd" id="35_q5k8v"]
 [ext_resource type="PackedScene" uid="uid://cj3lkwi5lkv4j" path="res://loose/combatants/player.tscn" id="35_w1snj"]
-[ext_resource type="PackedScene" uid="uid://dk6a5xx2ybrrb" path="res://loose/combatants/enemy.tscn" id="36_1fc2u"]
 [ext_resource type="Script" uid="uid://r2elol7ll63j" path="res://ui pieces/scrolling_text.gd" id="36_h0uu6"]
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="37_w1snj"]
 [ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="38_1fc2u"]
@@ -411,7 +410,6 @@ metadata/_edit_lock_ = true
 [node name="CombatManager" type="Node" parent="." unique_id=505897798]
 script = ExtResource("12_0vix3")
 player_combatant_base_scene = ExtResource("35_w1snj")
-enemy_combatant_base_scene = ExtResource("36_1fc2u")
 final_boss_combatant_base_scene = ExtResource("34_3mydj")
 
 [node name="UIManager" type="Node" parent="." unique_id=995632658 node_paths=PackedStringArray("player_combatants", "enemy_combatants")]

@@ -5,14 +5,18 @@ var my_buttons:Array[CombatantButton]
 
 func _ready() -> void:
 	Toolbox.clear_placeholder_ui_objects(self)
-	create_new_button()
-	create_new_button()
-	create_new_button()
+	
+	BasicEvents.new_enemy_type.connect(accept_new_enemy)
 
-func create_new_button() -> void:#combatant_to_assign:PackedScene) -> void:
+func accept_new_enemy(combatant_to_assign:PackedScene) -> void:
+	if not my_buttons:
+		create_new_button(BalanceData.base_enemy)
+	create_new_button(combatant_to_assign)
+
+func create_new_button(combatant_to_assign:PackedScene) -> void:
 	var new_button:CombatantButton = combatant_button_base_scene.instantiate()
 	add_child(new_button)
-	#new_button.my_combatant = combatant_to_assign
+	new_button.my_combatant = combatant_to_assign
 	new_button.selected.connect(handle_button_selection)
 	my_buttons.append(new_button)
 
@@ -23,4 +27,4 @@ func handle_button_selection(selected_button:CombatantButton) -> void:
 				button.currently_selected = false
 			if button == selected_button:
 				button.currently_selected = true
-				#emit signal to do the thing
+				BasicEvents.new_enemy_chosen.emit(button.my_combatant)

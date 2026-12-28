@@ -1,7 +1,7 @@
 extends Node
 
 @export var player_combatant_base_scene:PackedScene
-@export var enemy_combatant_base_scene:PackedScene
+var enemy_combatant_base_scene:PackedScene
 @export var final_boss_combatant_base_scene:PackedScene
 var player_combatant:Combatant
 var enemy_combatant:Combatant
@@ -13,9 +13,11 @@ var in_a_lethal_fight:bool = false
 func _ready() -> void:
 	BasicEvents.ui_update.emit()
 	BasicEvents.start_combat.connect(start_combat)
-	BasicEvents.new_enemy_type.connect(queue_new_enemy_base)
+	BasicEvents.new_enemy_chosen.connect(queue_new_enemy_base)
 	GameflowEvents.clean_up_old_combat.connect(prepare_combat)
 	GameflowEvents.prepare_boss_battle.connect(begin_out_of_time_boss_battle)
+	
+	enemy_combatant_base_scene = BalanceData.base_enemy
 	
 	call_deferred("prepare_combat")
 
