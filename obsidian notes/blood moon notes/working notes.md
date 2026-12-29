@@ -5,6 +5,12 @@
 
 - game doesn't restart
 	- probably reset the Town node? not actually sure on how to handle this...
+	- give things that should reset a function, and have them listen for a gameflow.reset_game_elements call?
+		- pros: lets me have whatever structure i want, and give everything unique functions on prestiging/resetting
+		- cons: have to do each item manually
+		- vs just delete and reinstantiate main scene
+		- pros: ezpz resets everything, theoretically, except things explicitly marked as persistent
+		- cons: no unique functions on prestige, no partial keeping, have to do manual prestige functions for some things which are persistent
 
 - skill tree doesn't do anything
 	- skill tree buttons function but aren't hooked up to anything
@@ -14,6 +20,10 @@ won game screen sometimes restarts text? may be related to the text finishing ea
 - would be nice if it had some sort of animation or easter egg or something cool
 
 
+damage to skeletons, and their tags, aren't visible on the ui. no damage numbers or combat log so no idea if it even does anything, unless you closely watch the health deplete
+
+
+sometimes click on the right hand side of the combat menu closes it? strange bug. not really a problem but indicative of larger problem
 
 
 have some testing commands: when im testing boss defeat logic, i've been setting boss hp to 1 in the actual data. this means i've currently committed a version of the game where the boss has 1 hp, so if i forgot to reset that and actually try to play i'll have a bug. i'd rather have a basic console command (q to set current enemy hp to 1) that not only i can reuse, but also doesn't interfere with regular gameplay. can eventually hide these behind a console or menu setting
@@ -55,6 +65,7 @@ get the new visuals in
 
 get some premise-writing in
 - check out "he is coming" opening blurb
+	- perhaps with a similar basic cutscene
 - tldr apocalypse soon, found a time amulet, used it to try again
 	- for editor work: probably have a "main game scene" which is what i have now, main.tscn, which gets loaded by a "intro blurb" scene. working in the editor, i use main.tscn and f6 play current scene, but the main game loads off "intro blurb" scene so the website/playables always run from that
 	- or something similar, but i want to maintain that the web version starts at the player-facing start, and there's an easy way for me to quickly test a feature -- and i like the main.tscn entire scene structure, i think?
@@ -63,16 +74,11 @@ get some premise-writing in
 he is coming like - checkpoint minibosses every few days, instead of just pass/fail at end?
 
 
+combatantdata base scene probably doesn't need to exist, can just do combatant.new() since it's a basic node? i guess future proof because i may want other components on it like a save/load
 
 
 
-
-not sure on final boss uncertainty. i think i want the fights long, but then you can probably do the math in your head before it's over. phases? random chance? obscure exact values (until researched ala magic tower)?
-
-
-
-
-combat manger combatant_base_scene really should be a combatantData resource that's hardcoded, and a combat_base_scene that is a blank slate to apply data to. having saved .tscn's is just a terrible practice, i could change so many things on that .tscn that would mess with a million things invisibly
+not sure on final boss uncertainty. i think i want the fights long, but then you can probably do the math in your head before it's over. phases (eg enrage at 50 and 20)? random chances (crit and flurry and regain armor)? obscure exact values (until researched ala magic tower, otherwise just a big hp bar)?
 
 
 new enemy feature:
@@ -103,6 +109,7 @@ having the xp gain be a pick-from-three instead of a menu seems like a good call
 having to manually add the percentage sign to certain attributes will be forgotten somewhere, i'd like it to be programmatic
 - would be nice if that stats themselves have some sort of descriptor or flag? get_stat_display_name?
 - maybe just a global helper function? not sure the generalized use case, but maybe once i have a second use case i can find the common thread
+- now that i think about it, it will probably also get lost in code since it's just an int like anything else, just needs to be scaled to a factor of 100 (eg attack:int = 5, attack_speed:int = 50, is required... i wonder if some sort of class that inherits from int would be useful?)
 
 
 currently using hardcoded exponential factor manually set in 3 unlocks, would like Balance_Data equivalent

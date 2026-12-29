@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxpeesw3qdsj0" path="res://systems/ui interpreter/ui_combatant.gd" id="1_ffqo1"]
 [ext_resource type="PackedScene" uid="uid://drn7hyslxtts4" path="res://ui pieces/foundational/ui_box_minimal.tscn" id="2_iov6t"]
-[ext_resource type="Texture2D" uid="uid://bgv0xar3ewpfd" path="res://sprites/player.png" id="3_74htk"]
+[ext_resource type="Texture2D" uid="uid://bfn37k0tfdrtx" path="res://sprites/question.png" id="3_ffqo1"]
 [ext_resource type="PackedScene" uid="uid://bqoxy48346yrt" path="res://ui pieces/turn_bar.tscn" id="4_tucq0"]
 [ext_resource type="PackedScene" uid="uid://b7fjh8x3yifx4" path="res://ui pieces/foundational/spacer.tscn" id="5_xw7dr"]
 [ext_resource type="Texture2D" uid="uid://gw80on1ihg7f" path="res://sprites/heart.png" id="6_ej7jr"]
@@ -46,7 +46,7 @@ size_flags_horizontal = 4
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/Portrait" unique_id=287151698]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
-texture = ExtResource("3_74htk")
+texture = ExtResource("3_ffqo1")
 
 [node name="ProgressBar" parent="VBoxContainer" unique_id=263909228 instance=ExtResource("4_tucq0")]
 custom_minimum_size = Vector2(10, 10)
@@ -66,7 +66,7 @@ texture = ExtResource("6_ej7jr")
 
 [node name="Label" type="Label" parent="VBoxContainer/Health" unique_id=917310753]
 layout_mode = 2
-text = "200"
+text = "????"
 
 [node name="Attack" type="HBoxContainer" parent="VBoxContainer" unique_id=271412414]
 layout_mode = 2
@@ -79,7 +79,7 @@ texture = ExtResource("7_ffqo1")
 
 [node name="Label" type="Label" parent="VBoxContainer/Attack" unique_id=2069828441]
 layout_mode = 2
-text = "30"
+text = "????"
 
 [node name="AttackSpeed" type="HBoxContainer" parent="VBoxContainer" unique_id=1659483848]
 layout_mode = 2
@@ -92,7 +92,7 @@ texture = ExtResource("8_maq2t")
 
 [node name="Label" type="Label" parent="VBoxContainer/AttackSpeed" unique_id=1660374282]
 layout_mode = 2
-text = "30"
+text = "?.???"
 
 [node name="Spacer2" parent="VBoxContainer" unique_id=783695406 instance=ExtResource("5_xw7dr")]
 layout_mode = 2

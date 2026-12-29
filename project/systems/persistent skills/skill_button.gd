@@ -10,6 +10,8 @@ var enabled:bool = false
 
 func _ready() -> void:
 	disable_skill()
+	
+	tooltip_text = "Not Implemented Yet"
 
 func enable_skill() -> void:
 	enabled = true

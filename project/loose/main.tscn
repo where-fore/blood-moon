@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dt7jpbn71da3l" path="res://ui pieces/foundational/ui_box_streamlined.tscn" id="2_tafwd"]
 [ext_resource type="PackedScene" uid="uid://b7fjh8x3yifx4" path="res://ui pieces/foundational/spacer.tscn" id="2_wqdpu"]
+[ext_resource type="Texture2D" uid="uid://cs7f1xjwhswho" path="res://sprites/crossed_swords_one_tone.png" id="3_ea6r7"]
 [ext_resource type="Texture2D" uid="uid://dvj4yhla7iisl" path="res://sprites/cross_swords.png" id="3_xalbe"]
 [ext_resource type="PackedScene" uid="uid://brjln1m5s0lm4" path="res://systems/ui interpreter/combatant_ui_small.tscn" id="4_f4q0r"]
 [ext_resource type="PackedScene" uid="uid://biw0gqvgc6d85" path="res://ui pieces/foundational/button_submenu.tscn" id="4_xalbe"]
@@ -74,7 +75,7 @@ offset_right = -242.0
 offset_bottom = -50.0
 tooltip_text = "Combat
 Foes"
-texture_normal = ExtResource("3_xalbe")
+texture_normal = ExtResource("3_ea6r7")
 submenu = NodePath("UIBoxStreamlined")
 
 [node name="UIBoxStreamlined" parent="MainGame/WindowBorder/Game/Town/Combat" unique_id=892091800 instance=ExtResource("2_tafwd")]
@@ -148,12 +149,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Training" parent="MainGame/WindowBorder/Game/Town" unique_id=1449220356 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
-visible = false
 layout_mode = 1
-offset_left = -76.0
-offset_top = 27.0
-offset_right = -52.0
-offset_bottom = 51.0
+offset_left = -93.0
+offset_top = 25.0
+offset_right = -69.0
+offset_bottom = 49.0
 tooltip_text = "Train"
 texture_normal = ExtResource("23_u46kj")
 submenu = NodePath("UIBoxStreamlined")
@@ -177,12 +177,11 @@ unlocks_to_populate = Array[ExtResource("26_h0uu6")]([ExtResource("27_w1snj"), E
 activation_trigger_script = ExtResource("15_obmf6")
 
 [node name="Witchery" parent="MainGame/WindowBorder/Game/Town" unique_id=209935401 node_paths=PackedStringArray("submenu", "unlock_menu") instance=ExtResource("4_xalbe")]
-visible = false
 layout_mode = 1
-offset_left = -76.0
-offset_top = 62.0
-offset_right = -52.0
-offset_bottom = 86.0
+offset_left = -93.0
+offset_top = 55.0
+offset_right = -69.0
+offset_bottom = 79.0
 tooltip_text = "Train"
 texture_normal = ExtResource("21_rjmfi")
 submenu = NodePath("UIBoxElaborate")
