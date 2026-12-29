@@ -11,6 +11,13 @@
 		- vs just delete and reinstantiate main scene
 		- pros: ezpz resets everything, theoretically, except things explicitly marked as persistent
 		- cons: no unique functions on prestige, no partial keeping, have to do manual prestige functions for some things which are persistent
+	- hmmm i like each thing having unique elements in concept, but i'm not sure about my current one-shot structures. i have things that start active until used once, then disappear, and since they are gone they aren't listening to a reset signal...
+		- hm everything that does this seems to populate itself on ready(), so it shouldn't be hard to call a setup() function again in the reset() function
+		- some game logic things like current_hp or time_of_day will need to have a defined start and be reset to those
+	so seems like go through most scripts and:
+		- gather anything in ready() and put it in setup()
+		- add a listen to the reset call
+		- make a function that resets this thing, likely by clearing all children and recalling setup() for ui nodes, and something specific for game logic nodes
 
 - skill tree doesn't do anything
 	- skill tree buttons function but aren't hooked up to anything
