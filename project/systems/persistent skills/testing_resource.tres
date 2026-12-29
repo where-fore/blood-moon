@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PersistentSkill" format=3 uid="uid://bxpmikaeqrqkj"]
+
+[ext_resource type="Texture2D" uid="uid://cyxhpqhcswj8n" path="res://sprites/speaker.png" id="1_pq7cj"]
+[ext_resource type="Script" uid="uid://dtk5tgcyyvxm1" path="res://systems/persistent skills/persistent_skill.gd" id="1_rck0o"]
+
+[resource]
+script = ExtResource("1_rck0o")
+icon = ExtResource("1_pq7cj")
+tooltip_text = "testing"
+metadata/_custom_type_script = "uid://dtk5tgcyyvxm1"
