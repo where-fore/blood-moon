@@ -1,8 +1,8 @@
 extends Resource
 class_name PersistentSkill
 
-@export var icon:Texture
-@export var tooltip_text:String
+var icon:Texture
+var tooltip_text:String
 
 func setup() -> void:
 	print_stack()

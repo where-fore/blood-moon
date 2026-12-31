@@ -1,6 +1,5 @@
 extends PersistentSkill
 
-
 func setup() -> void:
 	icon = load("res://sprites/armor.png")
 	tooltip_text = "armor thing"

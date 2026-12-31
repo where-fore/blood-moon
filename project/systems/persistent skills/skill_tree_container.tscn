@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://gw80on1ihg7f" path="res://sprites/heart.png" id="6_gpv52"]
 [ext_resource type="Texture2D" uid="uid://c0ly6ter3l7b5" path="res://sprites/pike.png" id="7_cf127"]
 [ext_resource type="Texture2D" uid="uid://cect2om3lj2nf" path="res://sprites/hook_sword.png" id="8_1vtuq"]
-[ext_resource type="Script" uid="uid://de1dfmmg7cphw" path="res://systems/persistent skills/testing_skill.gd" id="9_1vtuq"]
+[ext_resource type="Script" uid="uid://de1dfmmg7cphw" path="res://systems/persistent skills/content/testing_skill.gd" id="9_1vtuq"]
 [ext_resource type="Texture2D" uid="uid://dv45rgm1kh7m7" path="res://sprites/armor_dark.png" id="10_7m3qc"]
 [ext_resource type="PackedScene" uid="uid://qitlrbu24iwa" path="res://systems/persistent skills/skill_button.tscn" id="10_idiht"]
 [ext_resource type="Texture2D" uid="uid://cxg0kn5on3sye" path="res://sprites/double_sided_axe.png" id="10_xg87e"]

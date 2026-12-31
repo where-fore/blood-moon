@@ -12,6 +12,7 @@
 		- pros: ezpz resets everything, theoretically, except things explicitly marked as persistent
 		- cons: no unique functions on prestige, no partial keeping, have to do manual prestige functions for some things which are persistent
 	- hmmm i like each thing having unique elements in concept, but i'm not sure about my current one-shot structures. i have things that start active until used once, then disappear, and since they are gone they aren't listening to a reset signal...
+		- one shot buttons - look at magic archery. "move to the city" is a one-time upgrade, but it just goes from available to unlocked. all upgrades are like that actually, they go from available to maxed, which makes resetting easy - just refill the "amount of times this can be unlocked" variable, the "current health" problem
 		- hm everything that does this seems to populate itself on ready(), so it shouldn't be hard to call a setup() function again in the reset() function
 		- some game logic things like current_hp or time_of_day will need to have a defined start and be reset to those
 	so seems like go through most scripts and:
