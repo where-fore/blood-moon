@@ -15,11 +15,13 @@ var controlled_by_player:bool = false:
 		recalculate_stats()
 
 var current_max_health:int
+var current_max_health_multiplier:int = 100
 var current_sustained_damage:int:
 	set(value):
 		current_sustained_damage = value
 		send_ui_update()
 var current_attack:int
+var current_attack_multiplier:int = 100
 var current_base_attack_speed:float
 var current_attack_speed_multiplier:int
 var current_attack_speed:float:
@@ -85,19 +87,18 @@ func reset_after_combat(full_reset:bool = false) -> void:
 	if not controlled_by_player or full_reset:
 		current_sustained_damage = 0
 
-func upgrade_over_time() -> void:
-	var multiplier:int = 7
-	current_max_health += randi_range(5,10) * multiplier
-	current_attack += randi_range(1,2) * multiplier
-	current_attack_speed_multiplier += randi_range(1,2) * multiplier
-
 func recalculate_stats() -> void:
 	current_max_health = combatant_data.starting_max_health
 	current_attack = combatant_data.starting_attack
-	current_base_attack_speed = combatant_data.base_attack_speed
 	current_attack_speed_multiplier = combatant_data.base_attack_speed_multiplier
+	current_base_attack_speed = combatant_data.base_attack_speed
 	
 	if controlled_by_player: upgrade_stats_with_global_additive()
+	
+	@warning_ignore("integer_division")
+	current_max_health *= current_max_health_multiplier / 100
+	@warning_ignore("integer_division")
+	current_attack *= current_attack_multiplier / 100
 	
 	send_ui_update()
 
