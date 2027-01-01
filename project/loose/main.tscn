@@ -39,12 +39,14 @@
 [ext_resource type="Script" uid="uid://lxf244iervoe" path="res://loose/notifications.gd" id="32_fsw8n"]
 [ext_resource type="PackedScene" uid="uid://bwqh4jygktnqu" path="res://systems/supply system/supply_tracker.tscn" id="32_rjmfi"]
 [ext_resource type="Material" uid="uid://db4ka5skbpxq4" path="res://loose/crt filter/crt_major.tres" id="35_80hqw"]
-[ext_resource type="Script" uid="uid://bx63smibeun4i" path="res://loose/debug_manager.gd" id="35_q5k8v"]
+[ext_resource type="Script" uid="uid://bx63smibeun4i" path="res://loose/debug/debug_manager.gd" id="35_q5k8v"]
 [ext_resource type="Script" uid="uid://r2elol7ll63j" path="res://ui pieces/scrolling_text.gd" id="36_h0uu6"]
 [ext_resource type="PackedScene" uid="uid://cj3lkwi5lkv4j" path="res://systems/combat/combatant_base.tscn" id="37_fsw8n"]
 [ext_resource type="Resource" uid="uid://cwa2sktpie81t" path="res://systems/supply system/content/xp.tres" id="37_w1snj"]
 [ext_resource type="Resource" uid="uid://dxvhfnebqig2m" path="res://systems/supply system/content/skulls.tres" id="38_1fc2u"]
 [ext_resource type="Resource" uid="uid://c7kgekhmb45k5" path="res://systems/supply system/content/hearts.tres" id="39_4jf3o"]
+[ext_resource type="Script" uid="uid://blga6jhkyhpqj" path="res://loose/debug/debug_console.gd" id="46_nnvrc"]
+[ext_resource type="PackedScene" uid="uid://co1q22yh6dlb7" path="res://loose/debug/debug_message_label.tscn" id="47_2odxt"]
 
 [node name="Main" type="Node2D" unique_id=383782260]
 
@@ -431,6 +433,39 @@ supply_on_3_key = ExtResource("39_4jf3o")
 script = ExtResource("30_1j0u7")
 full_screen_text = NodePath("../MainGame/WindowBorder/Game/FullScreenText")
 skill_tree_parent = NodePath("../MainGame/WindowBorder/Game/SkillTree")
+
+[node name="DebugConsole" type="CanvasLayer" parent="." unique_id=1169756138 node_paths=PackedStringArray("message_label_container")]
+visible = false
+script = ExtResource("46_nnvrc")
+message_label_container = NodePath("Control/VBoxContainer")
+message_label_scene = ExtResource("47_2odxt")
+
+[node name="Control" type="Control" parent="DebugConsole" unique_id=1375023449]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugConsole/Control" unique_id=17961523]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="DebugMessageLabel" parent="DebugConsole/Control/VBoxContainer" unique_id=81564783 instance=ExtResource("47_2odxt")]
+layout_mode = 2
+
+[node name="DebugMessageLabel2" parent="DebugConsole/Control/VBoxContainer" unique_id=77288362 instance=ExtResource("47_2odxt")]
+layout_mode = 2
+
+[node name="DebugMessageLabel3" parent="DebugConsole/Control/VBoxContainer" unique_id=2108807219 instance=ExtResource("47_2odxt")]
+layout_mode = 2
 
 [connection signal="pressed" from="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" to="MainGame/WindowBorder/Game/Town/Combat/UIBoxStreamlined/HBoxContainer/Buttons/PauseButton" method="on_pressed"]
 [connection signal="pressed" from="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" to="MainGame/WindowBorder/Game/BossBattle/UIBoxElaborate/CombatButton" method="on_pressed"]

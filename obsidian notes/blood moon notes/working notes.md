@@ -43,9 +43,10 @@ won game screen sometimes restarts text? may be related to the text finishing ea
 
 
 damage to skeletons, and their tags, aren't visible on the ui. no damage numbers or combat log so no idea if it even does anything, unless you closely watch the health deplete
+- this is 100% feature creep
 
 
-sometimes click on the right hand side of the combat menu closes it? strange bug. not really a problem but indicative of larger problem
+sometimes click on the right hand side of the combat menu closes it? strange bug. not really a problem but indicative of larger problem of not understanding how the button clickbox works
 
 
 have some testing commands: when im testing boss defeat logic, i've been setting boss hp to 1 in the actual data. this means i've currently committed a version of the game where the boss has 1 hp, so if i forgot to reset that and actually try to play i'll have a bug. i'd rather have a basic console command (q to set current enemy hp to 1) that not only i can reuse, but also doesn't interfere with regular gameplay. can eventually hide these behind a console or menu setting
@@ -75,9 +76,9 @@ the boss ui combatant is death animating like the regular enemy one, and if you 
 
 get the new visuals in
 - some sort of isometric map, with large/highlighted areas to click and do stuff (cave for combat, place for training?)
-- combat screen with choices of enemies
-	- not sure here. tabs with different previews? grid with small previews (just icons? and attack?) and clicking them takes you to them?
-	- probably write out all i have to see here then go from there
+- ~~combat screen with choices of enemies~~
+	- ~~not sure here. tabs with different previews? grid with small previews (just icons? and attack?) and clicking them takes you to them?~~
+	- ~~probably write out all i have to see here then go from there~~
 - ~~skill tree menu~~
 - time passing, probably a moon (phases? more blood like?)
 	- ramping weather effects would be cool but polish

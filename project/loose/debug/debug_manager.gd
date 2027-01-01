@@ -14,10 +14,13 @@ func _unhandled_input(event:InputEvent) -> void:
 			change_time_speed(0.5)
 		if key_event.keycode == KEY_1:
 			BasicEvents.supply_add.emit(supply_on_1_key, 200)
+			DebugEvents.debug_message.emit(str("added supply: ", SupplyNames.display_names[supply_on_1_key.name]))
 		if key_event.keycode == KEY_2:
 			BasicEvents.supply_add.emit(supply_on_2_key, 200)
+			DebugEvents.debug_message.emit(str("added supply: ", SupplyNames.display_names[supply_on_2_key.name]))
 		if key_event.keycode == KEY_3:
 			BasicEvents.supply_add.emit(supply_on_3_key, 200)
+			DebugEvents.debug_message.emit(str("added supply: ", SupplyNames.display_names[supply_on_3_key.name]))
 		
 		if key_event.keycode == KEY_Q:
 			pass
