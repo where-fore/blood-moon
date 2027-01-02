@@ -46,7 +46,10 @@ func activate_unlock() -> void:
 		run_custom_script()
 	
 	if adds_global_stats:
-		GlobalEffects.increase_additive_bonus(bonus_stat, bonus_value)
+		if bonus_stat == Stats.Names.ATTACK_SPEED:
+			GlobalEffects.increase_multiplicative_bonus(bonus_stat, bonus_value)
+		else:
+			GlobalEffects.increase_additive_bonus(bonus_stat, bonus_value)
 	
 	if cost_increases:
 		increase_cost()
@@ -95,7 +98,7 @@ func get_unlock_tooltip_text() -> String:
 		
 	if adds_global_stats:
 		text_to_send = str("Increases ", Stats.display_names[bonus_stat], " by ", bonus_value)
-		if bonus_stat == Stats.Names.ATTACK_SPEED_MULTIPLIER: text_to_send += "%"
+		if bonus_stat == Stats.Names.ATTACK_SPEED: text_to_send += "%"
 	
 	return text_to_send
 

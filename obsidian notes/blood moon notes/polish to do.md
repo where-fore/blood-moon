@@ -12,6 +12,7 @@
 	- or 2x attack speed potion, and your character has chances to enrage, so you want to stack those
 # code / bugs
 - combatants in content are saved as scenes, they should be resources. a combatantdata resource that the combatant reads some initialization data from, all the current @exports
+- combatant buff setup is a bit finnicky - some values should be exposed and others should be underlined, it won't be obvious later what i should do when i want to buff a combatant
 
 ## enums
 god what the hell is up with them

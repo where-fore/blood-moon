@@ -127,7 +127,8 @@ func recalculate_stats() -> void:
 	current_unhasted_attack_speed = combatant_data.base_attack_speed - buff_to_unhasted_attack_speed
 	current_attack_speed_multiplier = combatant_data.base_attack_speed_multiplier + buff_to_attack_speed_multiplier
 	
-	if controlled_by_player: upgrade_stats_with_global_additive()
+	if controlled_by_player:
+		upgrade_stats_with_global_effects()
 	
 	@warning_ignore("integer_division")
 	current_max_health *= current_max_health_multiplier / 100
@@ -139,13 +140,22 @@ func recalculate_stats() -> void:
 	
 	send_ui_update()
 
-func upgrade_stats_with_global_additive() -> void:
+func upgrade_stats_with_global_effects() -> void:
 	for stat:Stats.Names in GlobalEffects.additive_stat_dictionary:
 		var value:int = GlobalEffects.additive_stat_dictionary[stat]
 		match stat:
 			Stats.Names.HEALTH: current_max_health += value
 			Stats.Names.ATTACK: current_attack += value
-			Stats.Names.ATTACK_SPEED_MULTIPLIER: current_attack_speed_multiplier += value
+	
+	for stat:Stats.Names in GlobalEffects.multiplicative_stat_dictionary:
+		var value:int = GlobalEffects.multiplicative_stat_dictionary[stat]
+		match stat:
+			Stats.Names.HEALTH: current_max_health_multiplier += value
+			Stats.Names.ATTACK: current_attack_multiplier += value
+			Stats.Names.ATTACK_SPEED: current_attack_speed_multiplier += value
+	
+	#note subtraction
+	current_unhasted_attack_speed -= GlobalEffects.attack_speed_flat_bonus
 
 func send_ui_update() -> void:
 	UiEvents.combatant_ui_update.emit(self)

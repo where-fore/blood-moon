@@ -1,6 +1,6 @@
 extends Node
 
-enum Names {HEALTH, ATTACK, ATTACK_SPEED_MULTIPLIER}
+enum Names {HEALTH, ATTACK, ATTACK_SPEED}
 static var display_names:Array[StringName] = [
 	&"Health", &"Attack", &"Attack Speed"
 ]

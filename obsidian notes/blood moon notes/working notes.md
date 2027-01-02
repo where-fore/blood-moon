@@ -23,17 +23,9 @@
 - skill tree doesn't do anything
 	- ~~skill tree buttons function but aren't hooked up to anything~~
 	- no content made yet, grab some basic ones in there
-		- can do some basic stats, but it feels like i should port the lieutenant stat dictionary system? add a stats.names with an enum of stats?
-			- eh i have to have the ui interpret every stat individually, so the dictionary is cool programmatically but doesn't really solve anything?
 	- currently the architecture is when the button is pressed it does stuff - should probably only do stuff when you exit the menu (menu sees what's selected and fires just those?)
 		- hm it feels right to only commit changes when you press "confirm talents" but i don't really see a reason to? surely they should be able to activate/deactivate on a whim?
 
-
-combatants currently hold max_health as one stat, and the data holds base_health.
-i want to be able to add and remove modifiers, while still being able to reference just current_max_health
-- option 1: base, additive bonus, multiplicative bonus, final. each of the first three has a setter which calls to recalc. or final has a call to recalc before returning value?
-- option 2: base, additive bonus array, multiplicative bonus array, final. the arrays hold pairs of values and sources, this way later i can mouse over max health and see it say (20 + 2{crown of kings} + 4{sword of strength}). or otherwise reference why it got bolstered
-	- option 2 is better but requires more work, every bonus i add requires a unique key, and removing it requires finding that same unique key. not sure how to handle naming conflicts. not sure if the system will ever get complicated enough to use this
 
 hm they also sorta handle stats weirdly. i don't when to call to recalculate. i think every stat should just recalculate itself when it gets updated? recalculating surely isn't expensive, so the current method of "wait to recalculate until i've got the whole stat array in" seems pointless
 
