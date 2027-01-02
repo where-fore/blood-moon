@@ -23,13 +23,16 @@ func _ready() -> void:
 		texture_normal = functionality_instance.icon
 
 func enable_skill() -> void:
-	enabled = true
-	modulate = enabled_color
+	visually_enable()
 	if skill_functionality: functionality_instance.activate()
 
 func disable_skill() -> void:
 	visually_disable()
 	if skill_functionality: functionality_instance.deactivate()
+
+func visually_enable() -> void:
+	enabled = true
+	modulate = enabled_color
 
 func visually_disable() -> void:
 	enabled = false

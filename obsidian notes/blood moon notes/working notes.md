@@ -1,4 +1,5 @@
 
+if i just skip to the boss, and kill him, the text/skill tree pops up as expect, but when i "awake again" it goes back into the text/skill tree once more? sounds like some signal is firing twice somewhere?
 
 
 

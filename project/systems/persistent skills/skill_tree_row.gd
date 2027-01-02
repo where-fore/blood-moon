@@ -10,9 +10,9 @@ func _ready() -> void:
 			button.skill_selected.connect(skill_button_selected)
 
 func skill_button_selected(button_selected:SkillTreeButton) -> void:
-	var enable_after_reset:bool = !button_selected.enabled
-	
 	for button:SkillTreeButton in my_buttons:
-		button.disable_skill()
-	
-	if enable_after_reset: button_selected.enable_skill()
+		if button == button_selected:
+			if not button.enabled: button_selected.enable_skill()
+			elif button.enabled: button_selected.disable_skill()
+		else:
+			if button.enabled: button.disable_skill()
