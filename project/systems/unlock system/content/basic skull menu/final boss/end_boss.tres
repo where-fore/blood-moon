@@ -9,8 +9,8 @@
 script = ExtResource("2_w1e7u")
 name = "The Progenitor"
 portrait = ExtResource("1_k52r1")
-starting_max_health = 8000
-starting_attack = 250
+base_max_health = 8000
+base_attack = 250
 base_attack_speed = 2.0
 tags = Array[int]([0])
 gives_basic_rewards = false

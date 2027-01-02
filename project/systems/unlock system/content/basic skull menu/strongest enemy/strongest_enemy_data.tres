@@ -10,8 +10,8 @@
 script = ExtResource("2_py578")
 name = "Skeleton Necrophage"
 portrait = ExtResource("1_i64ql")
-starting_max_health = 700
-starting_attack = 250
+base_max_health = 700
+base_attack = 250
 base_attack_speed = 3.0
 tags = Array[int]([0])
 rewards = Dictionary[ExtResource("1_aiutf"), int]({

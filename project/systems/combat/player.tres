@@ -8,8 +8,8 @@
 script = ExtResource("2_e7a7v")
 name = "Hero"
 portrait = ExtResource("1_e7a7v")
-starting_max_health = 200
-starting_attack = 20
+base_max_health = 200
+base_attack = 20
 base_attack_speed = 1.0
 gives_basic_rewards = false
 metadata/_custom_type_script = "uid://nb1iylv642rs"

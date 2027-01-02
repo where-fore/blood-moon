@@ -447,6 +447,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DebugConsole/Control" unique_id=17961523]
 layout_mode = 1
@@ -456,6 +457,7 @@ anchor_right = 1.0
 offset_left = -88.0
 offset_bottom = 40.0
 grow_horizontal = 0
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="DebugMessageLabel" parent="DebugConsole/Control/VBoxContainer" unique_id=81564783 instance=ExtResource("47_2odxt")]

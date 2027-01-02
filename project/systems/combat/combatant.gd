@@ -15,17 +15,44 @@ var controlled_by_player:bool = false:
 		recalculate_stats()
 
 var current_max_health:int
-var current_max_health_multiplier:int = 100
+var buff_to_max_health:int
+var current_max_health_multiplier:int
+var buff_to_max_health_multiplier:int
 var current_sustained_damage:int:
 	set(value):
 		current_sustained_damage = value
 		send_ui_update()
+
 var current_attack:int
-var current_attack_multiplier:int = 100
-var current_base_attack_speed:float
+var buff_to_attack:int:
+	set(value):
+		buff_to_attack = value
+		recalculate_stats()
+
+var current_attack_multiplier:int
+var buff_to_attack_multiplier:int:
+	set(value):
+		buff_to_attack_multiplier = value
+		recalculate_stats()
+
+var current_unhasted_attack_speed:float
+var buff_to_unhasted_attack_speed:float:
+	set(value):
+		buff_to_unhasted_attack_speed = value
+		recalculate_stats()
+
 var current_attack_speed_multiplier:int
-var current_attack_speed:float:
-	get(): return current_base_attack_speed / ((100.0 + float(current_attack_speed_multiplier))/ 100.0)
+var buff_to_attack_speed_multiplier:int:
+	set(value):
+		buff_to_attack_speed_multiplier = value
+		recalculate_stats()
+
+var minimum_attack_speed:float = 0.1
+var current_hasted_attack_speed:float:
+	get():
+		var with_haste:float = current_unhasted_attack_speed / ((float(current_attack_speed_multiplier))/ 100.0)
+		if with_haste <= minimum_attack_speed: with_haste = minimum_attack_speed
+		return with_haste
 
 var active_in_combat:bool = false
 var current_target:Combatant
@@ -38,9 +65,13 @@ var elapsed_turn_timer:float = 0:
 func setup(data_to_set:CombatantData) -> void:
 	combatant_data = data_to_set
 	
-	if not combatant_data.starting_max_health: push_error("starting_max_health not initialized on: ", name)
-	if not combatant_data.starting_attack: push_error("starting_attack not initialized on: ", name)
-	if not combatant_data.base_attack_speed: push_error("starting_turn_cooldown not initialized on: ", name)
+	if not combatant_data.base_attack: push_error("base_attack not initialized on: ", combatant_data.name)
+	if not combatant_data.base_attack_multiplier: push_error("base_attack_multiplier not initialized on: ", combatant_data.name)
+	if not combatant_data.base_attack_speed: push_error("base_attack_speed not initialized on: ", combatant_data.name)
+	if not combatant_data.base_attack_speed_multiplier: push_error("base_attack_speed_multiplier not initialized on: ", combatant_data.name)
+	if not combatant_data.base_max_health: push_error("base_max_health not initialized on: ", combatant_data.name)
+	if not combatant_data.base_max_health_multiplier: push_error("base_max_health_multiplier not initialized on: ", combatant_data.name)
+	
 	recalculate_stats()
 
 func _process(delta: float) -> void:
@@ -53,8 +84,8 @@ func _process(delta: float) -> void:
 
 func increment_turn_timer(delta:float) -> void:
 	elapsed_turn_timer += delta * GlobalSettings.combat_time_scale
-	while elapsed_turn_timer >= current_attack_speed:
-		elapsed_turn_timer -= current_attack_speed
+	while elapsed_turn_timer >= current_hasted_attack_speed:
+		elapsed_turn_timer -= current_hasted_attack_speed
 		take_turn()
 
 func take_damage(amount:int) -> void:
@@ -88,10 +119,13 @@ func reset_after_combat(full_reset:bool = false) -> void:
 		current_sustained_damage = 0
 
 func recalculate_stats() -> void:
-	current_max_health = combatant_data.starting_max_health
-	current_attack = combatant_data.starting_attack
-	current_attack_speed_multiplier = combatant_data.base_attack_speed_multiplier
-	current_base_attack_speed = combatant_data.base_attack_speed
+	current_max_health = combatant_data.base_max_health + buff_to_max_health
+	current_max_health_multiplier = combatant_data.base_max_health_multiplier + buff_to_max_health_multiplier
+	current_attack = combatant_data.base_attack + buff_to_attack
+	current_attack_multiplier = combatant_data.base_attack_multiplier + buff_to_attack_multiplier
+	# note this subtracts
+	current_unhasted_attack_speed = combatant_data.base_attack_speed - buff_to_unhasted_attack_speed
+	current_attack_speed_multiplier = combatant_data.base_attack_speed_multiplier + buff_to_attack_speed_multiplier
 	
 	if controlled_by_player: upgrade_stats_with_global_additive()
 	
@@ -99,6 +133,9 @@ func recalculate_stats() -> void:
 	current_max_health *= current_max_health_multiplier / 100
 	@warning_ignore("integer_division")
 	current_attack *= current_attack_multiplier / 100
+	
+	if current_unhasted_attack_speed <= minimum_attack_speed:
+		current_unhasted_attack_speed = minimum_attack_speed
 	
 	send_ui_update()
 

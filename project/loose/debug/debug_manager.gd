@@ -24,6 +24,8 @@ func _unhandled_input(event:InputEvent) -> void:
 		
 		if key_event.keycode == KEY_Q:
 			pass
+			DebugEvents.debug_message.emit("effect not defined, or did nothing")
+
 
 func change_time_speed(amount:float) -> void:
 	GlobalSettings.combat_time_scale += amount
