@@ -9,11 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://gw80on1ihg7f" path="res://sprites/heart.png" id="6_gpv52"]
 [ext_resource type="Texture2D" uid="uid://c0ly6ter3l7b5" path="res://sprites/pike.png" id="7_cf127"]
 [ext_resource type="Texture2D" uid="uid://cect2om3lj2nf" path="res://sprites/hook_sword.png" id="8_1vtuq"]
-[ext_resource type="Script" uid="uid://de1dfmmg7cphw" path="res://systems/persistent skills/content/testing_skill.gd" id="9_1vtuq"]
+[ext_resource type="Script" uid="uid://beo03pelcc6cs" path="res://systems/persistent skills/content/more_health.gd" id="9_1vtuq"]
+[ext_resource type="Script" uid="uid://durdefywnos1m" path="res://systems/persistent skills/content/more_attack.gd" id="9_7m3qc"]
 [ext_resource type="Texture2D" uid="uid://dv45rgm1kh7m7" path="res://sprites/armor_dark.png" id="10_7m3qc"]
 [ext_resource type="PackedScene" uid="uid://qitlrbu24iwa" path="res://systems/persistent skills/skill_button.tscn" id="10_idiht"]
 [ext_resource type="Texture2D" uid="uid://cxg0kn5on3sye" path="res://sprites/double_sided_axe.png" id="10_xg87e"]
 [ext_resource type="Texture2D" uid="uid://b848ow16ocra5" path="res://sprites/blood.png" id="11_fskd4"]
+[ext_resource type="Script" uid="uid://d0bnncni38lx0" path="res://systems/persistent skills/content/more_attack_speed.gd" id="11_st55q"]
 [ext_resource type="PackedScene" uid="uid://dfoe3j1eoax1l" path="res://systems/persistent skills/skill_tree_row.tscn" id="12_7dvx4"]
 [ext_resource type="Texture2D" uid="uid://cfxrxb5l0btjy" path="res://sprites/fire.png" id="12_st55q"]
 [ext_resource type="Texture2D" uid="uid://ildac3ca21lt" path="res://sprites/ruby_orb.png" id="14_c7log"]
@@ -69,15 +71,17 @@ layout_mode = 2
 [node name="SkillButton" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/SkillTreeRow" unique_id=1896045176 instance=ExtResource("10_idiht")]
 layout_mode = 2
 texture_normal = ExtResource("2_glo4v")
-skill_functionality = ExtResource("9_1vtuq")
+skill_functionality = ExtResource("9_7m3qc")
 
 [node name="SkillButton2" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/SkillTreeRow" unique_id=835187198 instance=ExtResource("10_idiht")]
 layout_mode = 2
 texture_normal = ExtResource("5_176f4")
+skill_functionality = ExtResource("11_st55q")
 
 [node name="SkillButton3" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/UIBoxMinimal/SkillTreeRow" unique_id=2006693531 instance=ExtResource("10_idiht")]
 layout_mode = 2
 texture_normal = ExtResource("6_gpv52")
+skill_functionality = ExtResource("9_1vtuq")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UIBoxElaborate/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1767929255]
 layout_mode = 2
